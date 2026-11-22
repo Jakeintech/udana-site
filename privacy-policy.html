@@ -21,7 +21,7 @@
 </head>
 <body>
     <h1>Udana Privacy Policy</h1>
-    <p class="date">Last updated: April 16, 2026</p>
+    <p class="date">Last updated: November 22, 2026</p>
 
     <h2>1. Overview</h2>
     <p>This Privacy Policy describes how Udana ("we," "us," or "the app"), developed by Jake Williams, handles information when you use the Udana iOS application. Udana is designed around a privacy-first architecture: the data that matters most to you — audio captured during classes, health metrics, and your practice history — is processed and stored on your device. This policy explains what the app collects, why, and how we keep it protected.</p>
@@ -66,7 +66,7 @@
     <p>You can revoke HealthKit access at any time in the iOS Settings app under Privacy &amp; Security &gt; Health &gt; Udana.</p>
 
     <h2>7. Location</h2>
-    <p>With your permission, Udana uses coarse location through CoreLocation to auto-tag the studio or venue where a class takes place and to help match you with other attendees of the same class at the same studio. Location is used only for these features. You can deny or revoke location access at any time in the iOS Settings app; the app will continue to function without venue auto-tagging.</p>
+    <p>With your permission, Udana uses location through CoreLocation to note which studio or venue a class takes place at, so you can look back on your practice by place. If you turn on class reminders, Udana can also notice when you arrive at a studio you have saved and offer to start the class, which needs the &ldquo;Always&rdquo; permission. Location is used only for these features. It is never used for advertising, never shared with anyone, and never sent to a server &mdash; Udana has no server of its own. You can deny or revoke location access at any time in the iOS Settings app; the app continues to work without venue auto-tagging, and you can tag the studio yourself.</p>
 
     <h2>8. Music</h2>
     <p>Udana integrates with MusicKit and Apple Music to identify tracks played during class, fetch time-synced lyrics for the Lyrics Subtraction Engine (which subtracts song lyrics from speech transcription to isolate instructor cues), preview 30-second samples, and export class playlists. Your Apple Music account credentials are managed by iOS — Udana never sees your password. You can revoke Media &amp; Apple Music access at any time in the iOS Settings app.</p>
@@ -75,7 +75,9 @@
     <p>Udana uses Apple's on-device FoundationModels framework for post-session cue extraction and summarization. These models run locally on your iPhone. Prompts and outputs are not transmitted to us or to any third-party AI provider. No audio, transcripts, or session content leave your device as part of this processing.</p>
 
     <h2>10. Nearby Discovery</h2>
-    <p>If you opt in, Udana uses MultipeerConnectivity to discover other Udana users who are physically nearby — for example, classmates in the same studio. This peer-to-peer discovery happens directly between devices over Bluetooth and local Wi-Fi; no central server is involved. Only your display name and class type are broadcast. You can disable nearby discovery at any time from within the app.</p>
+    <p>If you opt in, Udana uses MultipeerConnectivity over the local network and Bluetooth to find <em>teachers</em> using Udana in the same studio, so that tagging who taught your class takes one tap, and so that a teacher can hand a class they have built to someone in the room. It is peer to peer, directly between devices; no central server is involved.</p>
+    <p>While discovery is running, the information broadcast to nearby devices is: the display name you have set, whether you are using Udana as a student or as a teacher, the class type if one is selected, the studio or venue name if one is set, and, for teachers, the class types listed as specialties. Nothing else is broadcast, and nothing is retained by anyone else once discovery stops.</p>
+    <p>Udana does not look for other students, and it has no social feed, public profile or shared activity. Discovery runs only while you are using the part of the app that needs it, and you can turn it off at any time from within the app or by denying the Local Network permission.</p>
 
     <h2>11. Subscriptions</h2>
     <p>Udana offers an optional paid subscription, Udana Pro, with the following plans:</p>

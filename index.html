@@ -3,149 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Udana — Tap once. Relive every moment.</title>
-    <meta name="description" content="Udana listens to your fitness class and reconstructs it — playlist with timestamps, instructor cues, and the shape of your session. On-device, audio never stored.">
+    <title>Udāna — Yoga &amp; Pilates class tracker for iPhone</title>
+    <meta name="description" content="Udāna is a yoga and Pilates tracker that logs every studio class you take and names every song in it, with your teacher's lines and your heart rate from Apple Watch. On iPhone and Apple Watch. On-device; audio is never stored.">
+    <link rel="canonical" href="https://jakeintech.github.io/udana-site/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Udāna — Yoga &amp; Pilates class tracker">
+    <meta property="og:description" content="Log every studio class and every song in it. Yoga, Pilates, barre, spin. On iPhone and Apple Watch.">
+    <meta property="og:url" content="https://jakeintech.github.io/udana-site/">
+    <meta name="theme-color" content="#ECECE9">
     <style>
+        :root {
+            --ground: #ECECE9;
+            --ink: #111111;
+            --ink-2: #5F5F64;
+            --hairline: rgba(0, 0, 0, 0.10);
+            --teal: #005C5C;
+            --crimson: #7E2F33;
+            --cobalt: #2A4A88;
+            --aubergine: #66386D;
+            --forest: #295935;
+            --rose: #892F59;
+        }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", "SF Pro Text", system-ui, sans-serif;
-            background: #0D0D0F;
-            color: #EDEDED;
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 48px 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+            background: var(--ground);
+            color: var(--ink);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            padding: 0 0 72px;
         }
-        .container { max-width: 720px; width: 100%; }
-        header { text-align: center; margin-bottom: 56px; }
-        h1 {
-            font-size: 48px;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 12px;
-        }
-        .tagline {
-            font-size: 22px;
-            color: #FF4D3D;
-            font-weight: 500;
-            letter-spacing: -0.01em;
-        }
-        .hero {
-            font-size: 18px;
-            color: #86868b;
-            margin-bottom: 48px;
-            text-align: center;
-            line-height: 1.7;
-        }
-        .stats {
-            display: flex;
-            justify-content: center;
-            gap: 48px;
-            margin-bottom: 64px;
-            flex-wrap: wrap;
-        }
-        .stat { text-align: center; }
-        .stat-number {
-            font-size: 36px;
-            font-weight: 700;
-            color: #FF4D3D;
-            font-variant-numeric: tabular-nums;
-        }
-        .stat-label {
-            font-size: 12px;
-            color: #86868b;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            margin-top: 4px;
-        }
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            margin-bottom: 64px;
-        }
-        .feature {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 16px;
-            padding: 24px;
-        }
-        .feature h3 {
-            font-size: 17px;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #EDEDED;
-        }
-        .feature p {
+        .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+        header { padding: 72px 0 40px; }
+        .mark {
             font-size: 15px;
-            color: #86868b;
-            line-height: 1.6;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--ink-2);
         }
-        .cta {
-            text-align: center;
-            margin-bottom: 56px;
+        h1 {
+            font-size: clamp(40px, 8vw, 68px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.02;
+            margin: 20px 0 0;
+            text-wrap: balance;
         }
+        .sub {
+            font-size: clamp(19px, 3.2vw, 24px);
+            font-weight: 500;
+            letter-spacing: -0.015em;
+            color: var(--ink-2);
+            margin-top: 20px;
+            max-width: 34em;
+        }
+
+        .cta { margin: 36px 0 0; }
         .cta a {
             display: inline-block;
-            background: #FF4D3D;
-            color: #0D0D0F;
-            padding: 14px 28px;
-            border-radius: 999px;
+            background: var(--ink);
+            color: var(--ground);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
             text-decoration: none;
-            font-weight: 600;
-            font-size: 16px;
-            transition: transform 0.15s ease;
+            padding: 15px 28px;
+            border-radius: 14px;
+            min-height: 44px;
         }
-        .cta a:hover { transform: translateY(-1px); }
-        footer {
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding-top: 32px;
-            text-align: center;
-            width: 100%;
-        }
-        footer a {
-            color: #86868b;
-            text-decoration: none;
-            margin: 0 16px;
-            font-size: 14px;
-        }
-        footer a:hover { color: #EDEDED; }
-        .copyright {
-            margin-top: 24px;
-            color: #86868b;
+        .cta a:hover, .cta a:focus-visible { background: #2B2B2E; }
+        .cta .price { display: block; margin-top: 12px; font-size: 14px; color: var(--ink-2); }
+
+        h2 {
             font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            margin: 64px 0 20px;
+        }
+
+        .blocks { display: grid; gap: 14px; }
+        .block {
+            color: #fff;
+            border-radius: 20px;
+            padding: 28px;
+        }
+        .block h3 {
+            font-size: clamp(22px, 3.6vw, 27px);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+        }
+        .block p { margin-top: 12px; font-size: 16.5px; opacity: 0.92; max-width: 40em; }
+        .b1 { background: var(--teal); }
+        .b2 { background: var(--cobalt); }
+        .b3 { background: var(--crimson); }
+        .b4 { background: var(--rose); }
+        .b5 { background: var(--aubergine); }
+        .b6 { background: var(--forest); }
+
+        .rows { border-top: 1px solid var(--hairline); }
+        .row { border-bottom: 1px solid var(--hairline); padding: 20px 0; }
+        .row h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+        .row p { margin-top: 6px; font-size: 16px; color: var(--ink-2); max-width: 44em; }
+
+        .pull {
+            font-size: clamp(26px, 5vw, 38px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            margin: 64px 0 0;
+            text-wrap: balance;
+        }
+        .pull span { color: var(--ink-2); }
+
+        footer {
+            border-top: 1px solid var(--hairline);
+            margin-top: 72px;
+            padding-top: 28px;
+            font-size: 14px;
+            color: var(--ink-2);
+        }
+        footer a { color: var(--ink-2); text-decoration: none; margin-right: 20px; }
+        footer a:hover, footer a:focus-visible { color: var(--ink); text-decoration: underline; }
+        .copyright { margin-top: 16px; font-size: 13px; }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .cta a { transition: background 160ms ease; }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>Udana</h1>
-            <p class="tagline">Tap once. Relive every moment.</p>
-        </header>
-
-        <p class="hero">Udana is an intelligent workout class companion that listens to the boutique fitness class you just took and hands back the full experience. You get the playlist with timestamps, the cues your instructor shouted over the bridge, and the shape of the session from warmup to cooldown — all reconstructed on-device from audio that's never stored.</p>
-
-        <div class="stats">
-            <div class="stat"><div class="stat-number">0</div><div class="stat-label">seconds of audio stored</div></div>
-            <div class="stat"><div class="stat-number">4</div><div class="stat-label">pillars: capture, experience, community, health</div></div>
-            <div class="stat"><div class="stat-number">100%</div><div class="stat-label">on-device intelligence</div></div>
-        </div>
-
-        <div class="features">
-            <div class="feature"><h3>Class Capture Engine</h3><p>ShazamKit, Speech, and SoundAnalysis run in parallel to recognize songs, transcribe cues, and classify the session as it happens.</p></div>
-            <div class="feature"><h3>Class Experience</h3><p>Review the class after it ends — a timeline, the full playlist with timestamps, the movement sequence, and your workout data.</p></div>
-            <div class="feature"><h3>Instructor Cues, Isolated</h3><p>Apple Music lyrics are subtracted from live speech so you hear your instructor, not the song. FoundationModels polishes the transcript on-device.</p></div>
-            <div class="feature"><h3>Health & Performance</h3><p>HealthKit integration surfaces heart-rate zones and workout trends alongside the class itself, so effort has context.</p></div>
-            <div class="feature"><h3>Community & Identity</h3><p>Instructor profiles, shared class experiences, and a cross-studio social layer that doesn't exist anywhere else.</p></div>
-            <div class="feature"><h3>Private by Design</h3><p>Audio is ephemeral and never permanently stored. Recognition runs on-device across Apple frameworks only — no third-party SDKs.</p></div>
-        </div>
-
+<div class="wrap">
+    <header>
+        <div class="mark">Udāna</div>
+        <h1>A log for every studio class, and every song in it.</h1>
+        <p class="sub">Udāna is a yoga and Pilates tracker for iPhone and Apple Watch. Tap Start when
+            class begins and put your phone away. Afterward you have the whole class to look back on.</p>
         <div class="cta">
             <a href="https://apps.apple.com/app/id6762299975">Download on the App Store</a>
+            <span class="price">Free. Every class is free to track, with no monthly limit.</span>
         </div>
+    </header>
+
+    <h2>What you get after class</h2>
+    <div class="blocks">
+        <div class="block b1">
+            <h3>Every song, in the order it played</h3>
+            <p>Udāna recognizes each track as it plays and keeps the class playlist. Choose Apple Music
+                or Spotify once, and every song and playlist opens there. Open a song later to see every
+                class it played in.</p>
+        </div>
+        <div class="block b2">
+            <h3>Your teacher's words, not the lyrics</h3>
+            <p>Speech is understood on your iPhone as class runs, and the song's own time-synced lyrics
+                are subtracted from it — so what you keep is the cue your teacher gave, not the line the
+                singer sang.</p>
+        </div>
+        <div class="block b3">
+            <h3>Heart rate from warm-up to final rest</h3>
+            <p>With Apple Watch, each class gets Effort, Ease and Settle: how hard you worked, how much
+                of class was quiet, and how quickly your heart came down at the end. They compare you
+                only with your own body. Saved to Apple Health as a workout.</p>
+        </div>
+        <div class="block b4">
+            <h3>A page for every teacher</h3>
+            <p>The songs they play, the lines they come back to, and every class you have taken
+                together. Udāna suggests who taught from your own history, so tagging takes one tap.</p>
+        </div>
+        <div class="block b5">
+            <h3>Your Year in Practice</h3>
+            <p>Your year as a story you swipe through, a page at a time, each one ready to share. Free
+                for everyone.</p>
+        </div>
+        <div class="block b6">
+            <h3>Private by design</h3>
+            <p>During class the microphone is used to recognize songs and gather words. Sound is
+                understood on your iPhone in the moment and never saved or uploaded. Your classes live
+                on your iPhone, not on a server. No account and no ads.</p>
+        </div>
+    </div>
+
+    <p class="pull">Counts, never scores. <span>Udāna tells you what you did, not how you rank.</span></p>
+
+    <h2>Also in the app</h2>
+    <div class="rows">
+        <div class="row">
+            <h3>Made for yoga first, and at home in the rest</h3>
+            <p>Vinyasa, hot yoga and yin, and just as suited to Pilates, reformer, barre, spin and
+                HIIT. Each class takes one flat color from its strongest mood, so your weeks read at a
+                glance.</p>
+        </div>
+        <div class="row">
+            <h3>One tap, then back to your mat</h3>
+            <p>Start on iPhone, on Apple Watch, or ask Siri. During class the screen stays dim and a
+                Live Activity keeps the class on your Lock Screen. Widgets bring your last class to your
+                Home Screen.</p>
+        </div>
+        <div class="row">
+            <h3>Cards worth sharing</h3>
+            <p>Turn any class into a card in its own color, with a photo from the studio if you like.
+                Swipe through the styles, then share it to your Instagram Story or anywhere else.</p>
+        </div>
+        <div class="row">
+            <h3>Built to be used with VoiceOver</h3>
+            <p>Every chart can be heard as well as seen: VoiceOver's rotor offers Describe Chart and
+                Play Audio Graph on your heart rate, your zones, your weekly rhythm and your class mix.
+                Dynamic Type is supported throughout, and Reduce Motion is honored.</p>
+        </div>
+        <div class="row">
+            <h3>Udāna Pro, if you want to go deeper</h3>
+            <p>Every class is free to track. Pro adds Insights, auto-updating class playlists in Apple
+                Music or Spotify, class playlist editing, and your choice of font on the cards you
+                share. Monthly, or annual with a 1-week free trial for new subscribers. Every class you
+                have kept stays yours either way.</p>
+        </div>
+        <div class="row">
+            <h3>Wellness, not medicine</h3>
+            <p>Udāna is for reflection on your own practice. It is not a medical device and does not
+                diagnose, treat or give medical advice.</p>
+        </div>
+    </div>
+
+    <div class="cta" style="margin-top:48px">
+        <a href="https://apps.apple.com/app/id6762299975">Download on the App Store</a>
+        <span class="price">iPhone and Apple Watch. Works on iPad too.</span>
     </div>
 
     <footer>
@@ -154,5 +239,6 @@
         <a href="support.html">Support</a>
         <div class="copyright">&copy; 2026 Jake Williams. All rights reserved.</div>
     </footer>
+</div>
 </body>
 </html>

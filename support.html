@@ -3,29 +3,198 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Udana — Support</title>
+    <title>Udāna — Support</title>
+    <meta name="description" content="Help and frequently asked questions for Udāna, the yoga and Pilates class tracker for iPhone and Apple Watch.">
+    <meta name="theme-color" content="#ECECE9">
     <style>
-        body { font-family: -apple-system, system-ui, sans-serif; max-width: 680px; margin: 40px auto; padding: 0 20px; color: #1d1d1f; line-height: 1.6; }
-        h1 { font-size: 28px; margin-bottom: 8px; }
-        h2 { font-size: 20px; margin-top: 32px; }
-        .subtitle { color: #86868b; margin-bottom: 32px; }
-        .faq { background: #f5f5f7; border-radius: 12px; padding: 20px; margin-bottom: 16px; }
-        .faq h3 { margin-top: 0; font-size: 17px; }
-        .faq p { margin-bottom: 0; }
-        a { color: #0066cc; }
+        :root {
+            --ground: #ECECE9;
+            --ink: #111111;
+            --ink-2: #5F5F64;
+            --hairline: rgba(0, 0, 0, 0.10);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
+            background: var(--ground);
+            color: var(--ink);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 64px 24px 72px;
+        }
+        .mark {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+        }
+        h1 {
+            font-size: clamp(34px, 7vw, 48px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            margin: 18px 0 10px;
+        }
+        .subtitle { color: var(--ink-2); font-size: 17px; margin-bottom: 8px; }
+        h2 {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--ink-2);
+            margin: 48px 0 4px;
+        }
+        .faq { border-bottom: 1px solid var(--hairline); padding: 22px 0; }
+        .faq h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+        .faq p { margin-top: 8px; font-size: 16px; color: var(--ink-2); }
+        .faq p + p { margin-top: 10px; }
+        a { color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+        footer {
+            border-top: 1px solid var(--hairline);
+            margin-top: 56px;
+            padding-top: 28px;
+            font-size: 14px;
+            color: var(--ink-2);
+        }
+        footer a { color: var(--ink-2); text-decoration: none; margin-right: 20px; }
+        footer a:hover, footer a:focus-visible { color: var(--ink); text-decoration: underline; }
+        .copyright { margin-top: 16px; font-size: 13px; }
     </style>
 </head>
 <body>
-    <h1>Udana Support</h1>
-    <p class="subtitle">Frequently asked questions and help</p>
+    <div class="mark">Udāna</div>
+    <h1>Support</h1>
+    <p class="subtitle">How Udāna works, and how to get help.</p>
 
-    <div class="faq"><h3>What does Udana do during a live class?</h3><p>Udana listens to the class through your iPhone's microphone and, entirely on-device, identifies the songs being played, transcribes what the instructor says, and detects spoken cues. Nothing is recorded to disk — the audio is analyzed in memory and discarded as the class happens.</p></div><div class="faq"><h3>Is my audio ever sent to a server?</h3><p>No. Audio capture, song identification (via ShazamKit), speech recognition, sound analysis, and post-session summarization (via Apple's on-device FoundationModels) all run on your iPhone. Raw microphone audio never leaves your device and is never stored.</p></div><div class="faq"><h3>What does Udana read from Apple Health?</h3><p>With your permission, Udana reads workout data, heart rate, and active energy to enrich your class recap and trend analytics. It can also write Udana sessions back to Apple Health as workouts so they appear alongside your other activity. You can revoke access at any time in Settings &gt; Privacy &amp; Security &gt; Health.</p></div><div class="faq"><h3>Why does Udana ask for my location?</h3><p>Coarse location is used to auto-tag the studio or venue where a class happens and to help connect you with other people who attended the same class at the same studio. Location is never used for advertising or shared with third parties. You can deny or revoke it at any time, and Udana will keep working without venue auto-tagging.</p></div><div class="faq"><h3>How does nearby peer discovery work?</h3><p>Udana uses Apple's MultipeerConnectivity framework to find other Udana users physically close to you — for example, classmates in the same studio — over Bluetooth and local Wi-Fi. It's peer-to-peer, with no central server involved, and it only runs when you've turned it on.</p></div><div class="faq"><h3>What do I get with Udana Pro?</h3><p>Udana Pro unlocks premium features across the Class Capture, Review, and Analytics experience. It's $6.99 per month or $49.99 per year, and the annual plan includes a 1-week free trial for eligible new subscribers. Subscriptions are billed and managed through your Apple ID.</p></div><div class="faq"><h3>How do I cancel my subscription or free trial?</h3><p>Open the Settings app on your iPhone, tap your name at the top, then tap Subscriptions. Find Udana Pro in the list and choose Cancel Subscription. If you cancel a free trial before it ends, you will not be charged.</p></div><div class="faq"><h3>Can I export my class playlist or workout to other apps?</h3><p>Yes. You can export class playlists to Apple Music or Spotify and export workouts to Strava. When you do, Udana sends only the content you've authorized (track list or workout summary) to the service you choose. You can disconnect those integrations at any time from within Udana.</p></div><div class="faq"><h3>How do I delete my data?</h3><p>Your class history, health data, and preferences live on your device, so deleting them is under your control. You can delete individual sessions or clear your entire history from within the app, and uninstalling Udana removes the App Group container and all locally stored data. HealthKit samples written by Udana can be removed from the Health app.</p></div><div class="faq"><h3>How do I get help or report a problem?</h3><p>Email info@jakeawilliams.com and we'll get back to you.</p></div>
+    <h2>During class</h2>
+
+    <div class="faq">
+        <h3>What does Udāna do while a class is running?</h3>
+        <p>It listens through your iPhone's microphone and, entirely on your device, recognizes the
+            songs being played and understands what your teacher says. An <strong>IN CLASS</strong>
+            banner and the system microphone indicator are shown the whole time.</p>
+        <p>Nothing is recorded to disk. The sound is analyzed in memory as class happens and
+            discarded.</p>
+    </div>
+
+    <div class="faq">
+        <h3>Is my audio ever sent to a server?</h3>
+        <p>No. Song recognition (ShazamKit), speech recognition, sound analysis and the after-class
+            summary (Apple's on-device FoundationModels) all run on your iPhone. Raw microphone audio
+            never leaves your device and is never stored. Udāna has no server of its own.</p>
+    </div>
+
+    <div class="faq">
+        <h3>How do I keep my teacher's cues without the song lyrics?</h3>
+        <p>That happens on its own. Udāna fetches the recognized song's time-synced lyrics and
+            subtracts them from what it heard, so what you keep is the line your teacher gave rather
+            than the line the singer sang.</p>
+    </div>
+
+    <h2>Permissions</h2>
+
+    <div class="faq">
+        <h3>Why does Udāna ask for my location?</h3>
+        <p>To note which studio each class was at, so you can look back on your practice by place. If
+            you turn on class reminders, Udāna can also notice when you arrive at a studio you saved
+            and offer to start the class.</p>
+        <p>Your location is not stored on a server or sent anywhere, and it is never used for
+            advertising or shared with anyone. Udāna keeps working without it — you just tag the studio
+            yourself.</p>
+    </div>
+
+    <div class="faq">
+        <h3>Why does Udāna ask to use my local network?</h3>
+        <p>So that a teacher using Udāna in the same studio can be found over the local network, which
+            makes tagging who taught your class one tap instead of typing a name. Teachers can also
+            hand a class they have built to someone in the room this way. It is peer to peer, with no
+            server involved, and it only runs while you are using that part of the app.</p>
+        <p>Udāna does not look for other students, and it has no social feed or public profile.</p>
+    </div>
+
+    <div class="faq">
+        <h3>What does Udāna read from Apple Health?</h3>
+        <p>With your permission it reads your heart rate and workouts, to show how hard each class
+            worked you and how quickly you recovered. It writes each class back as a workout, so your
+            practice counts toward your Activity rings. You can revoke access at any time in Settings
+            &gt; Privacy &amp; Security &gt; Health.</p>
+    </div>
+
+    <div class="faq">
+        <h3>Do I need an Apple Watch?</h3>
+        <p>No. The iPhone app works on its own. An Apple Watch adds heart rate through the class, and
+            lets you start and end a class from your wrist.</p>
+    </div>
+
+    <h2>Udāna Pro</h2>
+
+    <div class="faq">
+        <h3>What is free, and what does Pro add?</h3>
+        <p><strong>Every class is free to track, with no monthly limit</strong>, and Your Year in
+            Practice is free for everyone.</p>
+        <p>Udāna Pro adds the Insights tab, auto-updating class playlists in Apple Music or Spotify,
+            class playlist editing, and your choice of font on the cards you share. It is $6.99 per
+            month or $49.99 per year, and the annual plan includes a 1-week free trial for eligible new
+            subscribers. Subscriptions are billed through your Apple Account. Every class you have kept
+            stays yours whether or not you subscribe.</p>
+    </div>
+
+    <div class="faq">
+        <h3>How do I cancel my subscription or free trial?</h3>
+        <p>Open the Settings app, tap your name at the top, then tap Subscriptions. Find Udāna Pro and
+            choose Cancel Subscription. If you cancel a free trial before it ends you will not be
+            charged.</p>
+    </div>
+
+    <h2>Your classes</h2>
+
+    <div class="faq">
+        <h3>Can I get my class playlist into Apple Music or Spotify?</h3>
+        <p>Yes. Choose Apple Music or Spotify once in Settings, and songs and class playlists open
+            there. You can save the songs you love as a Raga, and Pro keeps class playlists updating
+            themselves after each class. Workouts can also go to Strava. Udāna sends only what you have
+            authorized — a track list or a workout summary — to the service you chose, and you can
+            disconnect it at any time in the app.</p>
+    </div>
+
+    <div class="faq">
+        <h3>How do I delete my data?</h3>
+        <p>Your classes, health data and preferences live on your device, so this is entirely yours to
+            control. Delete individual classes or clear your whole history in the app; deleting Udāna
+            removes its App Group container and everything stored locally. Workouts Udāna wrote to
+            Apple Health can be removed in the Health app.</p>
+    </div>
+
+    <div class="faq">
+        <h3>Is Udāna a medical app?</h3>
+        <p>No. Udāna is for reflecting on your own practice. It is not a medical device, and it does
+            not diagnose, treat or give medical advice. Its readings compare you only with your own
+            body — counts, never scores.</p>
+    </div>
+
+    <h2>Accessibility</h2>
+
+    <div class="faq">
+        <h3>Does Udāna work with VoiceOver?</h3>
+        <p>Yes. Every chart can be heard as well as seen: VoiceOver's rotor offers Describe Chart and
+            Play Audio Graph on your heart rate, your zones, your weekly rhythm and your class mix.
+            Dynamic Type is supported throughout, and Reduce Motion is honored.</p>
+        <p>If something is hard to reach or hard to hear, please write — it will get fixed.</p>
+    </div>
 
     <div class="faq">
         <h3>Need more help?</h3>
         <p>Email <a href="mailto:info@jakeawilliams.com">info@jakeawilliams.com</a>.</p>
     </div>
 
-    <p style="margin-top: 48px; text-align: center;"><a href="index.html">Back to Udana</a></p>
+    <footer>
+        <a href="index.html">Home</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <div class="copyright">&copy; 2026 Jake Williams. All rights reserved.</div>
+    </footer>
 </body>
 </html>
