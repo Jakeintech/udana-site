@@ -21,7 +21,7 @@
 </head>
 <body>
     <h1>Udana Privacy Policy</h1>
-    <p class="date">Last updated: December 15, 2026</p>
+    <p class="date">Last updated: December 23, 2026</p>
 
     <h2>1. Overview</h2>
     <p>This Privacy Policy describes how Udana ("we," "us," or "the app"), developed by Happenings LLC, handles information when you use the Udana iOS application. Udana is designed around a privacy-first architecture: the data that matters most to you — audio captured during classes, health metrics, and your practice history — is processed and stored on your device. This policy explains what the app collects, why, and how we keep it protected.</p>
@@ -37,7 +37,7 @@
         <tr><th>Data Type</th><th>Purpose</th><th>Linked to Identity</th><th>Used for Tracking</th><th>Notes</th></tr>
         <tr><td>Health &amp; Fitness</td><td>App functionality</td><td>Yes</td><td>No</td><td>Heart rate, calories, and workout data from HealthKit — stored on-device only.</td></tr>
         <tr><td>Fitness &amp; Exercise</td><td>App functionality</td><td>Yes</td><td>No</td><td>Class attendance, workout type, and duration — stored on-device only.</td></tr>
-        <tr><td>Audio Data</td><td>App functionality</td><td>No</td><td>No</td><td>Microphone audio processed on-device in real time for song recognition and instructor cue detection. Raw audio is never stored or transmitted.</td></tr>
+        <tr><td>Audio Data</td><td>App functionality</td><td>No</td><td>No</td><td>Microphone audio is processed on your device in real time for song recognition and instructor cue detection. To name a song, an audio fingerprint is sent to Apple. Raw audio is never stored or transmitted.</td></tr>
         <tr><td>Coarse Location</td><td>App functionality</td><td>No</td><td>No</td><td>Used only to match users who attended the same class at the same studio.</td></tr>
     </table>
 
@@ -53,12 +53,12 @@
     <p>Udana is built on Apple frameworks that keep your data local by design. The following processing happens entirely on your iPhone:</p>
     <ul>
         <li>Live audio capture and analysis through AVFoundation and AVAudioEngine.</li>
-        <li>Song identification through ShazamKit.</li>
         <li>Speech recognition and instructor cue transcription through the Speech framework (forced on-device mode).</li>
         <li>Acoustic scene classification through SoundAnalysis.</li>
         <li>Post-session cue extraction and summarization through Apple's on-device FoundationModels language models.</li>
         <li>Class history, song timelines, movement sequences, and preferences stored locally with SwiftData in an App Group container shared only between the Udana app and its widget.</li>
     </ul>
+    <p><strong>Song identification is the exception.</strong> To name a song, ShazamKit turns the sound into a short audio fingerprint, and that fingerprint is sent to Apple to be matched against the Shazam catalog. The fingerprint is not a recording and can't be turned back into sound. If the catalog can't be reached during class, Udana keeps the fingerprints it still needs on your iPhone and tries again later. Each one is deleted as soon as Apple answers. After 24 hours Udana stops trying and deletes any that are left the next time the app runs.</p>
     <p>Audio captured during a class is ephemeral. It is analyzed in memory and discarded — the app does not write raw microphone recordings to disk and does not transmit them off the device.</p>
 
     <h2>6. HealthKit</h2>
