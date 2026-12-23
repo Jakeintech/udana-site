@@ -3,13 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Udāna — Class tracker for yoga, Pilates and barre</title>
-    <meta name="description" content="Udāna is a class tracker for yoga, Pilates and barre that logs every studio class you take and names every song in it, with your teacher's lines and your heart rate from Apple Watch. On iPhone and Apple Watch. On-device; audio is never stored.">
+    <title>Udāna: class tracker for yoga, Pilates and barre</title>
+    <meta name="description" content="Udāna is a class tracker for yoga, Pilates and barre that logs every studio class you take, with the songs it recognizes, your teacher's cues and your heart rate from Apple Watch. Audio is never stored.">
     <link rel="canonical" href="https://jakeintech.github.io/udana-site/">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Udāna — Class tracker for yoga, Pilates and barre">
-    <meta property="og:description" content="Log every studio class and every song in it. Yoga, Pilates, barre, spin. On iPhone and Apple Watch.">
+    <meta property="og:title" content="Udāna: class tracker for yoga, Pilates and barre">
+    <meta property="og:description" content="Log every studio class, with the songs it recognizes. Yoga, Pilates, barre, spin. On iPhone and Apple Watch.">
     <meta property="og:url" content="https://jakeintech.github.io/udana-site/">
+    <meta name="apple-itunes-app" content="app-id=6762299975">
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Udāna: Yoga & Pilates Tracker",
+  "alternateName": ["Udāna", "Udana"],
+  "description": "A class tracker for yoga, Pilates and barre. It logs each studio class with the songs it recognizes, your teacher, and your heart rate from Apple Watch.",
+  "url": "https://jakeintech.github.io/udana-site/",
+  "downloadUrl": "https://apps.apple.com/app/id6762299975",
+  "operatingSystem": "iOS 26 or later",
+  "applicationCategory": "HealthApplication",
+  "author": {
+    "@type": "Organization",
+    "name": "Happenings LLC"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+    </script>
     <meta name="theme-color" content="#ECECE9">
     <style>
         :root {
@@ -108,6 +131,7 @@
         .rows { border-top: 1px solid var(--hairline); }
         .row { border-bottom: 1px solid var(--hairline); padding: 20px 0; }
         .row h3 { font-size: 18px; font-weight: 700; letter-spacing: -0.015em; }
+        .row h3 a { color: var(--ink); text-underline-offset: 3px; }
         .row p { margin-top: 6px; font-size: 16px; color: var(--ink-2); max-width: 44em; }
 
         .pull {
@@ -140,7 +164,7 @@
 <div class="wrap">
     <header>
         <div class="mark">Udāna</div>
-        <h1>A log for every studio class, and every song in it.</h1>
+        <h1>A log for every studio class, and the songs in it.</h1>
         <p class="sub">Udāna is a class tracker for yoga, Pilates and barre, on iPhone and Apple Watch. Tap Start when
             class begins and put your phone away. Afterward you have the whole class to look back on.</p>
         <div class="cta">
@@ -152,16 +176,17 @@
     <h2>What you get after class</h2>
     <div class="blocks">
         <div class="block b1">
-            <h3>Every song, in the order it played</h3>
-            <p>Udāna recognizes each track as it plays and keeps the class playlist. Choose Apple Music
-                or Spotify once, and every song and playlist opens there. Open a song later to see every
+            <h3>The songs, in the order they played</h3>
+            <p>Udāna listens for each track as it plays and keeps the ones it recognizes. It can miss
+                songs, mostly when the teacher is talking or the music is quiet. Choose Apple Music or
+                Spotify once, and songs and playlists open there. Open a song later to see every
                 class it played in.</p>
         </div>
         <div class="block b2">
             <h3>Your teacher's words, not the lyrics</h3>
-            <p>Speech is understood on your iPhone as class runs, and the song's own time-synced lyrics
-                are subtracted from it — so what you keep is the cue your teacher gave, not the line the
-                singer sang.</p>
+            <p>Speech is turned into text on your iPhone as class runs, and the song's own lyrics are
+                used to filter out the singer. What's left is meant to be the cues your teacher gave. A
+                room with music is hard to hear in, so some will be missed or misheard.</p>
         </div>
         <div class="block b3">
             <h3>Heart rate from warm-up to final rest</h3>
@@ -181,8 +206,9 @@
         </div>
         <div class="block b6">
             <h3>Private by design</h3>
-            <p>During class the microphone is used to recognize songs and gather words. Sound is
-                understood on your iPhone in the moment and never saved or uploaded. Your classes live
+            <p>During class the microphone is used to recognize songs and gather words. Songs are
+                matched by Apple's Shazam service from a short fingerprint. Sound is never saved or
+                uploaded. Your classes live
                 on your iPhone, not on a server. No account and no ads.</p>
         </div>
     </div>
@@ -216,8 +242,8 @@
         </div>
         <div class="row">
             <h3>Udāna Pro, if you want to go deeper</h3>
-            <p>Every class is free to track. Pro adds Insights, auto-updating class playlists in Apple
-                Music or Spotify, class playlist editing, and your choice of font on the cards you
+            <p>Every class is free to track. Pro adds Insights, class playlists in Apple Music
+                that fill themselves in (free with Spotify), class playlist editing, and your choice of font on the cards you
                 share. Monthly, or annual with a 1-week free trial for new subscribers. Every class you
                 have kept stays yours either way.</p>
         </div>
@@ -225,6 +251,26 @@
             <h3>Wellness, not medicine</h3>
             <p>Udāna is for reflection on your own practice. It is not a medical device and does not
                 diagnose, treat or give medical advice.</p>
+        </div>
+    </div>
+
+    <h2 id="guides">Guides</h2>
+    <div class="rows">
+        <div class="row">
+            <h3><a href="find-songs-from-yoga-class.html">How do I find a song I heard in yoga class?</a></h3>
+            <p>Four ways, and why songs from class are hard to match.</p>
+        </div>
+        <div class="row">
+            <h3><a href="yoga-heart-rate-apple-watch.html">How do I track heart rate in a yoga class?</a></h3>
+            <p>Getting a clean reading, and what the number means.</p>
+        </div>
+        <div class="row">
+            <h3><a href="keep-track-of-yoga-teachers.html">How do I keep track of yoga teachers I like?</a></h3>
+            <p>Four things worth noting before you leave the studio.</p>
+        </div>
+        <div class="row">
+            <h3><a href="yoga-class-log.html">What should I write in a yoga log?</a></h3>
+            <p>A one-minute template with an example.</p>
         </div>
     </div>
 

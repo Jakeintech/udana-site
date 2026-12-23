@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Udāna — Support</title>
+    <title>Udāna Support</title>
     <meta name="description" content="Help and frequently asked questions for Udāna, the yoga and Pilates class tracker for iPhone and Apple Watch.">
+    <link rel="canonical" href="https://jakeintech.github.io/udana-site/support.html">
+    <meta name="apple-itunes-app" content="app-id=6762299975">
     <meta name="theme-color" content="#ECECE9">
     <style>
         :root {
@@ -73,8 +75,8 @@
 
     <div class="faq">
         <h3>What does Udāna do while a class is running?</h3>
-        <p>It listens through your iPhone's microphone and, entirely on your device, recognizes the
-            songs being played and understands what your teacher says. An <strong>IN CLASS</strong>
+        <p>It listens through your iPhone's microphone, tries to recognize the songs being played, and
+            turns what your teacher says into text on your iPhone. It can miss songs and mishear words. An <strong>IN CLASS</strong>
             banner and the system microphone indicator are shown the whole time.</p>
         <p>Nothing is recorded to disk. The sound is analyzed in memory as class happens and
             discarded.</p>
@@ -82,16 +84,17 @@
 
     <div class="faq">
         <h3>Is my audio ever sent to a server?</h3>
-        <p>No. Song recognition (ShazamKit), speech recognition, sound analysis and the after-class
-            summary (Apple's on-device FoundationModels) all run on your iPhone. Raw microphone audio
-            never leaves your device and is never stored. Udāna has no server of its own.</p>
+        <p>No. To name a song, Udāna makes a short fingerprint of the sound and Apple's Shazam service
+            matches it. The fingerprint isn't a recording. Speech recognition, sound analysis and the
+            after-class summary run on your iPhone. Raw microphone audio never leaves your device and is
+            never stored. Udāna has no server of its own.</p>
     </div>
 
     <div class="faq">
         <h3>How do I keep my teacher's cues without the song lyrics?</h3>
-        <p>That happens on its own. Udāna fetches the recognized song's time-synced lyrics and
-            subtracts them from what it heard, so what you keep is the line your teacher gave rather
-            than the line the singer sang.</p>
+        <p>Udāna tries to do that on its own. When it recognizes a song, it uses that song's lyrics to
+            filter out the singer, so what's left is meant to be your teacher. It isn't perfect, and
+            some lines will be missed or wrong.</p>
     </div>
 
     <h2>Permissions</h2>
@@ -135,8 +138,8 @@
         <h3>What is free, and what does Pro add?</h3>
         <p><strong>Every class is free to track, with no monthly limit</strong>, and Your Year in
             Practice is free for everyone.</p>
-        <p>Udāna Pro adds the Insights tab, auto-updating class playlists in Apple Music or Spotify,
-            class playlist editing, and your choice of font on the cards you share. It is $6.99 per
+        <p>Udāna Pro adds the Insights tab, class playlists in Apple Music that fill themselves in
+            after each class (free with Spotify), class playlist editing, and your choice of font on the cards you share. It is $6.99 per
             month or $49.99 per year, and the annual plan includes a 1-week free trial for eligible new
             subscribers. Subscriptions are billed through your Apple Account. Every class you have kept
             stays yours whether or not you subscribe.</p>
@@ -154,8 +157,8 @@
     <div class="faq">
         <h3>Can I get my class playlist into Apple Music or Spotify?</h3>
         <p>Yes. Choose Apple Music or Spotify once in Settings, and songs and class playlists open
-            there. You can save the songs you love as a Raga, and Pro keeps class playlists updating
-            themselves after each class. Workouts can also go to Strava. Udāna sends only what you have
+            there. You can save the songs you love as a Raga, and class playlists can fill
+            themselves in after each class: free with Spotify, and part of Pro with Apple Music. Workouts can also go to Strava. Udāna sends only what you have
             authorized — a track list or a workout summary — to the service you chose, and you can
             disconnect it at any time in the app.</p>
     </div>
