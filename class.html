@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZMGwcij4E22zwFDAUPYjXzvDgA7Ll6Iw/Z/uk8ECF/Q='; style-src 'sha256-FfPGYLY3IB8a5j7x6M2AeOgdQGWlzSYr0RAmYMQotLs='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
+<title>A class shared from Udana</title>
+<style>
+/* Colour block: light ground, ink type, one flat colour per class.
+   Values mirror Shared/Rendering/Theme.swift and Shared/Rendering/ClassColour.swift. */
+:root {
+  color-scheme: light dark;
+  --ground: #ECECE9;            /* Theme.background */
+  --ink: #111111;               /* Theme.ink */
+  --ink-2: #5F5F64;             /* Theme.secondaryInk, 5.36:1 on the ground */
+  --rule: rgba(17, 17, 17, 0.14);
+  --on-ink: #ECECE9;
+  --block: #005C5C;
+  --on-block: #FFFFFF;
+  --on-block-2: rgba(255, 255, 255, 0.88); /* onClassColour(), 6.4:1 or better */
+  --gutter: 20px;
+  --inset: var(--gutter);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #131216;          /* Theme.night */
+    --ink: #F6F6F3;             /* Theme.sheet, 17.2:1 on night */
+    --ink-2: #A9A9B0;           /* 7.98:1 on night */
+    --rule: rgba(246, 246, 243, 0.2);
+    --on-ink: #131216;
+  }
+}
+/* ClassMoodKind.colour, Shared/Rendering/ClassColour.swift */
+.mood-flow { --block: #005C5C; }
+.mood-heat { --block: #7E2F33; }
+.mood-breath { --block: #2A4A88; }
+.mood-stillness { --block: #66386D; }
+.mood-grounding { --block: #295935; }
+.mood-heart { --block: #892F59; }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 400 1.0625rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.block :focus-visible { outline-color: var(--on-block); }
+
+/* Who wrote it, before anything they wrote. In front of the class and with its own ground, so
+   marks piled on a letter below can't be drawn over it. */
+.strip { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: 24px; padding: 8px var(--inset); background: var(--ground); }
+.strip p { margin: 8px 0; font-weight: 600; font-size: 0.9375rem; line-height: 1.35; }
+.report { display: inline-flex; align-items: center; min-height: 44px; margin: 4px 0; padding: 6px 18px; border: 2px solid var(--ink); border-radius: 22px; font-weight: 700; font-size: 0.9375rem; text-decoration: none; }
+
+/* The class's colour, full width */
+.block { background: var(--block); color: var(--on-block); padding: 20px var(--inset) 68px; }
+.brand { margin: 0; font-weight: 800; font-size: 1.0625rem; letter-spacing: -0.02em; }
+.kicker { margin: 56px 0 0; font-weight: 600; font-size: 0.9375rem; color: var(--on-block-2); }
+h1 { margin: 6px 0 0; font-weight: 800; font-size: 2.5rem; line-height: 1.02; letter-spacing: -0.035em; text-wrap: balance; }
+h1.long { font-size: 2rem; line-height: 1.05; }
+.by { margin: 18px 0 0; font-weight: 600; font-size: 1.25rem; line-height: 1.2; letter-spacing: -0.015em; }
+.by span { display: block; margin-bottom: 3px; font-size: 0.9375rem; letter-spacing: 0; color: var(--on-block-2); }
+.by bdi { display: block; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin: 30px 0 0; font-weight: 600; }
+.fact { white-space: nowrap; }
+.fact b { font-weight: 800; font-size: 3.25rem; line-height: 1; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; margin-right: 5px; }
+.kind { margin: 12px 0 0; font-weight: 600; color: var(--on-block-2); }
+
+/* The light sheet that rises over the colour, as on the app's class page */
+.sheet { background: var(--ground); border-radius: 36px 36px 0 0; margin-top: -36px; padding: 28px var(--inset) 8px; }
+.go {
+  display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 28px;
+  border-radius: 999px; background: var(--ink); color: var(--on-ink);
+  font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; text-decoration: none; text-align: center;
+}
+.alt { margin: 16px 0 0; color: var(--ink-2); font-size: 0.9375rem; }
+.store { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+section { margin-top: 44px; }
+h2 { margin: 0 0 12px; font-weight: 800; font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.025em; }
+h2.label { margin-bottom: 8px; font-weight: 700; font-size: 0.9375rem; line-height: 1.3; letter-spacing: 0; color: var(--ink-2); }
+blockquote { margin: 0; quotes: "\201C" "\201D"; }
+blockquote p { margin: 0; font-weight: 500; font-size: 1.625rem; line-height: 1.2; letter-spacing: -0.022em; text-wrap: pretty; }
+blockquote p::before { content: open-quote; }
+blockquote p::after { content: close-quote; }
+.reading p { margin: 0; max-width: 36em; white-space: pre-line; text-wrap: pretty; }
+
+ol { list-style: none; margin: 0; padding: 0; }
+.songs li { display: grid; grid-template-columns: 2.125rem minmax(0, 1fr) auto; column-gap: 10px; align-items: baseline; padding: 11px 0 12px; border-top: 1px solid var(--rule); }
+.songs .n { font-weight: 800; font-size: 1.125rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.songs .t { font-weight: 650; line-height: 1.25; }
+.songs .a { grid-column: 2; color: var(--ink-2); font-size: 0.9375rem; line-height: 1.3; margin-top: 2px; }
+.songs .d { font: 400 0.8125rem/1.45 ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink-2); white-space: nowrap; }
+.none { margin: 0; color: var(--ink-2); }
+
+/* The shape: one step per phase. Height is the phase's effort, width its share of the class. */
+.arc { display: flex; align-items: flex-end; gap: 3px; height: 92px; margin: 16px 0 10px; }
+.arc i { flex: 1 1 0; min-width: 5px; background: var(--ink); }
+.arc .e0 { height: 14%; }
+.arc .e3 { height: 40%; }
+.arc .e6 { height: 64%; }
+.arc .e8 { height: 82%; }
+.arc .e10 { height: 100%; }
+.cap { margin: 0 0 14px; color: var(--ink-2); font-size: 0.9375rem; }
+.phases > li { border-top: 1px solid var(--rule); }
+summary { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 0; cursor: pointer; list-style: none; border-radius: 4px; }
+summary::-webkit-details-marker { display: none; }
+summary .ph { flex: 1; font-weight: 650; }
+summary .ct { color: var(--ink-2); font-size: 0.9375rem; white-space: nowrap; }
+summary::after { content: "+"; width: 1ch; text-align: center; font-weight: 500; font-size: 1.25rem; line-height: 1; color: var(--ink-2); }
+details[open] > summary::after { content: "\2212"; }
+.parts { padding: 0 0 12px; }
+.parts li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: baseline; padding: 5px 0; }
+.parts .h { color: var(--ink-2); font-size: 0.9375rem; text-align: right; }
+.parts .q { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.9375rem; }
+.parts .q::before { content: "\201C"; }
+.parts .q::after { content: "\201D"; }
+
+/* A page with no class to show: chrome only, no colour */
+.plain { padding: 20px var(--inset) 0; }
+.plain h1 { margin-top: 72px; max-width: 12em; }
+.lead { margin: 18px 0 0; font-size: 1.1875rem; line-height: 1.4; max-width: 30em; text-wrap: pretty; }
+.flat { border-radius: 0; margin-top: 0; padding-top: 28px; }
+.flat .go { max-width: 26rem; }
+.about { margin: 36px 0 0; color: var(--ink-2); max-width: 32em; text-wrap: pretty; }
+.alt[hidden] + .store { margin-top: 10px; }
+
+footer { position: relative; z-index: 1; background: var(--ground); margin-top: 48px; padding: 14px var(--inset) 36px; border-top: 1px solid var(--rule); color: var(--ink-2); font-size: 0.9375rem; }
+footer nav { display: flex; flex-wrap: wrap; column-gap: 24px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 600; text-underline-offset: 4px; }
+footer p { margin: 8px 0 0; max-width: 36em; text-wrap: pretty; }
+
+/* A phone at 200% zoom is a window under 200 points wide: give the words the whole line. */
+@media (max-width: 280px) {
+  :root { --gutter: 14px; }
+  h1 { font-size: 2rem; }
+  .go { border-radius: 28px; padding: 12px 16px; }
+  .songs li { grid-template-columns: 1.5rem minmax(0, 1fr); }
+  .songs .d { grid-column: 2; }
+  summary { flex-wrap: wrap; row-gap: 0; }
+  summary .ph { flex-basis: 100%; }
+  summary .ct { flex: 1; }
+  .parts li { grid-template-columns: minmax(0, 1fr); }
+  .parts .h { text-align: left; }
+}
+@media (min-width: 600px) {
+  :root { --gutter: 40px; }
+  h1 { font-size: 3.5rem; max-width: 13em; }
+  h1.long { font-size: 2.75rem; max-width: 16em; }
+  .kicker { margin-top: 72px; }
+  .act, .content { max-width: 640px; }
+  .go { max-width: 26rem; }
+}
+@media (min-width: 960px) {
+  :root { --gutter: 56px; --inset: max(var(--gutter), calc(50% - 560px)); }
+  .block { padding-top: 28px; padding-bottom: 100px; }
+  .kicker { margin-top: 88px; font-size: 1.0625rem; }
+  h1 { font-size: 4.75rem; line-height: 0.98; }
+  h1.long { font-size: 3.5rem; line-height: 1; }
+  .by { font-size: 1.625rem; margin-top: 24px; }
+  .fact b { font-size: 4.25rem; }
+  .sheet { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: 88px; padding-top: 52px; }
+  .act { grid-column: 2; grid-row: 1; align-self: start; position: sticky; top: 32px; max-width: none; }
+  .content { grid-column: 1; grid-row: 1; max-width: none; }
+  .content > section:first-child { margin-top: 0; }
+  blockquote p { font-size: 2rem; }
+  .plain { padding-top: 28px; }
+  .plain h1 { margin-top: 120px; }
+  .lead { font-size: 1.3125rem; margin-top: 28px; }
+  .flat { display: block; padding-top: 32px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .go { transition: transform 0.12s ease-out; }
+  .go:active { transform: scale(0.98); }
+}
+@media (forced-colors: active) {
+  .arc i { background: CanvasText; }
+  .go { border: 2px solid ButtonText; }
+  .block { border-bottom: 1px solid CanvasText; }
+}
+</style>
+</head>
+<body>
+<main>
+<noscript>
+<header class="plain">
+<p class="brand">Udana</p>
+<h1>This page needs JavaScript to show the class.</h1>
+<p class="lead">The class is packed inside the link, and your browser unpacks it. With JavaScript off it can’t. Turn it on and load the page again.</p>
+</header>
+<div class="sheet flat">
+<a class="store" href="https://apps.apple.com/app/id6762299975?ct=class-page">Get Udana on the App Store</a>
+<p class="about">Udana is a journal for your yoga, Pilates and barre classes, kept on your iPhone.</p>
+</div>
+</noscript>
+<div id="page" hidden>
+<div class="strip" id="strip" hidden>
+<p>Shared by a link. Udana has not checked who wrote it.</p>
+<a class="report" id="report">Report this class</a>
+</div>
+<header class="plain" id="top">
+<p class="brand">Udana</p>
+<p class="kicker" id="kicker" hidden>A class shared by a link</p>
+<h1 id="title" dir="auto"></h1>
+<p class="by" id="by" hidden><span>Name on the link</span> <bdi id="name"></bdi></p>
+<p class="facts" id="facts" hidden></p>
+<p class="kind" id="kind" hidden></p>
+<p class="lead" id="lead" hidden></p>
+</header>
+<div class="sheet flat" id="sheet">
+<div class="act">
+<a class="go" id="open" hidden>Open in Udana</a>
+<p class="alt" id="alt" hidden>Don’t have Udana yet?</p>
+<a class="store" id="store" href="https://apps.apple.com/app/id6762299975?ct=class-page">Get it on the App Store</a>
+<a class="store" id="open-again" hidden>Already updated? Open in Udana</a>
+<p class="about" id="about" hidden>Udana is a journal for your yoga, Pilates and barre classes, kept on your iPhone.</p>
+</div>
+<div class="content" id="content" hidden>
+<section id="say">
+<h2 class="label">The intention</h2>
+<blockquote><p id="intention" dir="auto"></p></blockquote>
+</section>
+<section>
+<h2 id="songs-heading">Songs</h2>
+<ol class="songs" id="songs" role="list"></ol>
+<p class="none" id="no-songs" hidden>No songs were shared with this class.</p>
+</section>
+<section id="shape">
+<h2>The shape of the class</h2>
+<div class="arc" id="arc" aria-hidden="true"></div>
+<p class="cap">One step for each phase. Taller is more effort, wider is longer.</p>
+<ol class="phases" id="phases" role="list"></ol>
+</section>
+<section class="reading" id="reading-section">
+<h2 class="label">A reading</h2>
+<p id="reading" dir="auto"></p>
+</section>
+</div>
+</div>
+</div>
+</main>
+<footer>
+<nav aria-label="About this page">
+<a id="report-again" hidden>Report this class</a>
+<a href="privacy-policy.html">Privacy</a>
+<a href="support.html">Support</a>
+</nav>
+<p id="reference" hidden></p>
+<p>The class travels inside the link and is unpacked in your browser. This page sets no cookies and keeps nothing about you.</p>
+</footer>
+<script>
+// Udana class page. Everything this file knows about a class comes from the
+// link's fragment and stays in this browser. Each value copied from the app
+// names its Swift source, and web/class/tests/mirror.test.mjs holds it there.
+var UdanaClassPage = (function () {
+  'use strict';
+
+  // ---------------------------------------------------------------- mirrored from the app
+
+  var CURRENT_VERSION = 1;              // SharedClass.currentVersion, Shared/Models/Teach/SharedClass.swift
+  var MAX_PAYLOAD_CHARACTERS = 24000;   // ClassShareCodec.maxPayloadCharacters, Shared/Services/Teach/ClassShareCodec.swift
+  var MAX_DECODED_BYTES = 512000;       // ClassShareCodec.maxDecodedBytes
+  var MAX_DEPTH = 512;                  // JSONDecoder reads no deeper (contract probes nesting-511 and nesting-512)
+
+  // SharedClassLimits, Shared/Services/Teach/ClassTextCleaner.swift (fixtures/app.json "limits").
+  // A text's characters and line breaks, a number's lowest and highest.
+  var LIMITS = {
+    texts: {
+      title: [120, 0], teacher: [80, 0], style: [40, 0], theme: [40, 0], intention: [600, 40], reading: [4000, 120],
+      poseID: [80, 0], poseName: [80, 0], cue: [400, 40], songTitle: [160, 0], songArtist: [160, 0]
+    },
+    numbers: {
+      minutes: [5, 300], breaths: [1, 120], poseSeconds: [0, 3600], rounds: [1, 30], songSeconds: [0, 7200],
+      sharedAt: [1704067200, 4102444800]
+    },
+    poses: 300,
+    songs: 100,
+    codePointsPerCharacter: 4,
+    longestCharacter: 16
+  };
+
+  // ClassTextCleaner.isBlank, in inclusive ranges of code points (fixtures/app.json "blanks").
+  // Not String.prototype.trim, which strips U+FEFF and leaves U+0085 and U+2800 in place.
+  var BLANKS = [[9, 13], [32, 32], [133, 133], [160, 160], [5760, 5760], [8192, 8203], [8232, 8233], [8239, 8239], [8287, 8287], [10240, 10240], [12288, 12288], [12644, 12644], [65440, 65440]];
+
+  // ClassTextFilter, Shared/Services/Teach/ClassTextFilter.swift: one word or phrase on a line, in
+  // base64 so this page doesn't print slurs. Written by web/class/tools/sync-from-app.mjs.
+  var FILTER = {
+    everywhere: 'bmlnZ2VyCm5pZ2dlcnMKZmFnZ290CmZhZ2dvdHMKd2V0YmFjawp3ZXRiYWNrcwpyYWdoZWFkCnJhZ2hlYWRzCnNhbmRuaWdnZXIKaGVpbCBoaXRsZXIKc2llZyBoZWlsCndoaXRlIHBvd2VyCmdhcyB0aGUgamV3cwpjaGlsZCBwb3JuCnBvcm5odWIKY3Vtc2hvdApibG93am9iCmJsb3dqb2JzCmp1ZGVuc2F1CnNjaHd1Y2h0ZWwKc2Nod3VjaHRlbG4KYm91Z25vdWxlCmJvdWdub3VsZXMKeW91cGluCnlvdXBpbnMKc2FsZSBqdWlmCnNhbGUgYXJhYmUKbWFyaWPDs24KbWFyaWNvbmVzCnN1ZGFjYQpzdWRhY2FzCmZyb2Npbwpmcm9jaQpyaWNjaGlvbmUKcmljY2hpb25pCnZpYWRvCnZpYWRvcwp1ZGFuYSBzdXBwb3J0CnVkxIFuYSBzdXBwb3J0CnVkYW5hIHZlcmlmaWVkCnVkxIFuYSB2ZXJpZmllZAp2ZXJpZmllZCBieSB1ZGFuYQp2ZXJpZmllZCBieSB1ZMSBbmEKdWRhbmEgb2ZmaWNpYWwKdWTEgW5hIG9mZmljaWFsCm9mZmljaWFsIHVkYW5hCm9mZmljaWFsIHVkxIFuYQphcHByb3ZlZCBieSB1ZGFuYQphcHByb3ZlZCBieSB1ZMSBbmE=',
+    inTheTeachersWords: 'ZnVjawpmdWNrcwpmdWNrZXIKZnVja2VycwpmdWNraW5nCm1vdGhlcmZ1Y2tlcgptb3RoZXJmdWNrZXJzCmN1bnQKY3VudHMKbmlnZ2EKbmlnZ2FzCmtpbGwgeW91cnNlbGYKa3lzCnBvcm4KcG9ybm8KZGljayBwaWMKZGljayBwaWNzCmZvdHplCmZvdHplbgpodXJlbnNvaG4KaHVyZW5zw7ZobmUKd2ljaHNlcgpww6lkw6kKcMOpZMOpcwplbmN1bMOpCmVuY3Vsw6lzCmZpbHMgZGUgcHV0ZQpoaWpvIGRlIHB1dGEKaGlqYSBkZSBwdXRhCmhpam9zIGRlIHB1dGEKdmFmZmFuY3VsbwpmaWdsaW8gZGkgcHV0dGFuYQpmaWxobyBkYSBwdXRhCmZpbGhhIGRhIHB1dGEKY2FyYWxobwpidWNldGEK7JSo67CcCuyLnOuwnOuGiArsooY=',
+    anywhereInAWord: '44GK44G+44KT44GTCuOCreODgeOCrOOCpArlvLflp6YK5pON5L2g5aaICuiCj+S9oOWmiArlgrvpgLwK5by65aW4CuaUr+mCo+S6ugrslKjrsJzrhogK7JSo67Cc64WECuqwnOyDiOuBvArqsJXqsIQ=',
+    notInATitle: 'Oi8v'
+  };
+
+  // PlanPhase in class order (Shared/Models/Teach/ClassPlan.swift), TeachWording.title(for:)
+  // (Shared/Services/Teach/TeachSession.swift) and PlanPhase.effort (Udana/Views/Teach/TeachDesign.swift).
+  var PHASES = [
+    { key: 'centering', title: 'Centering', effort: 'e0' },
+    { key: 'warmUp', title: 'Warm-up', effort: 'e3' },
+    { key: 'sunSalutations', title: 'Sun salutations', effort: 'e6' },
+    { key: 'standing', title: 'Standing', effort: 'e8' },
+    { key: 'peak', title: 'Peak', effort: 'e10' },
+    { key: 'coolDown', title: 'Cool-down', effort: 'e3' },
+    { key: 'savasana', title: 'Savasana', effort: 'e0' }
+  ];
+
+  // ClassMood.basePoints(category: .yoga, style:), Shared/Models/ClassMood.swift. A link carries
+  // a yoga style or nothing, so the page scores a class as the app scores a yoga class.
+  var STILL = [['stillness', 3], ['breath', 1.5], ['grounding', 1]];
+  var FLOWING = [['flow', 3], ['breath', 1], ['heat', 0.5]];
+  var HEATING = [['heat', 3], ['grounding', 1], ['flow', 1]];
+  var ROOTED = [['grounding', 3], ['breath', 1]];
+  var UNKNOWN_STYLE = [['flow', 1.5], ['grounding', 1], ['breath', 1]];
+  var BASE_POINTS = {
+    yin: STILL, restorative: STILL,
+    vinyasa: FLOWING, ashtanga: FLOWING, jivamukti: FLOWING, kripalu: FLOWING, anusara: FLOWING, rocket: FLOWING, solFlow: FLOWING,
+    power: HEATING, sculpt: HEATING, hot26: HEATING, bikram: HEATING, hotPowerFusion: HEATING, solSweat: HEATING,
+    corePowerC2: HEATING, forrest: HEATING, y7SlowBurn: HEATING,
+    hatha: ROOTED, iyengar: ROOTED, corePowerC1: ROOTED, prenatal: ROOTED,
+    kundalini: [['breath', 3], ['heart', 1]],
+    aerial: [['flow', 2], ['heart', 1]],
+    unknownYoga: UNKNOWN_STYLE
+  };
+  // ClassMood.mood(for theme:). A theme adds 2 points to its mood, in ClassMood.make(from:).
+  var THEME_MOOD = {
+    surrender: 'stillness', grief: 'stillness', acceptance: 'stillness',
+    strength: 'heat', courage: 'heat',
+    grounding: 'grounding', balance: 'grounding', embodiment: 'grounding',
+    opening: 'heart', gratitude: 'heart', joy: 'heart', selfCompassion: 'heart', devotion: 'heart', community: 'heart',
+    transition: 'flow',
+    presence: 'breath', intentionSetting: 'breath', breathAsAnchor: 'breath'
+  };
+
+  // YogaStyleInfo.displayName (Shared/Models/YogaStyleCatalog.swift) and ThemeArchetypeInfo.displayName
+  // (Shared/Models/ThemeArchetype.swift).
+  var STYLE_NAMES = {
+    "aerial": "Aerial", "anusara": "Anusara", "ashtanga": "Ashtanga", "bikram": "Bikram", "corePowerC1": "CorePower C1",
+    "corePowerC2": "CorePower C2", "forrest": "Forrest", "hatha": "Hatha", "hot26": "Hot 26", "hotPowerFusion": "Hot Power Fusion",
+    "iyengar": "Iyengar", "jivamukti": "Jivamukti", "kripalu": "Kripalu", "kundalini": "Kundalini", "power": "Power Yoga", "prenatal": "Prenatal",
+    "restorative": "Restorative", "rocket": "Rocket", "sculpt": "Sculpt", "solFlow": "SOL Flow", "solSweat": "SOL Sweat", "unknownYoga": "Yoga",
+    "vinyasa": "Vinyasa Flow", "y7SlowBurn": "Y7 Slow Burn", "yin": "Yin"
+  };
+  var THEME_NAMES = {
+    "acceptance": "Acceptance", "balance": "Balance", "breathAsAnchor": "Breath as Anchor", "community": "Community", "courage": "Courage",
+    "devotion": "Devotion", "embodiment": "Embodiment", "gratitude": "Gratitude", "grief": "Grief", "grounding": "Grounding",
+    "intentionSetting": "Intention", "joy": "Joy", "opening": "Opening", "presence": "Presence", "selfCompassion": "Self-Compassion",
+    "strength": "Strength", "surrender": "Letting Go", "transition": "Change"
+  };
+  var POSES = {
+    "mountain-pose": "Mountain Pose", "chair-pose": "Chair Pose", "warrior-1": "Warrior I", "warrior-2": "Warrior II", "warrior-3": "Warrior III",
+    "humble-warrior": "Humble Warrior", "reverse-warrior": "Reverse Warrior", "triangle": "Triangle", "revolved-triangle": "Revolved Triangle",
+    "extended-side-angle": "Extended Side Angle", "revolved-side-angle": "Revolved Side Angle", "half-moon": "Half Moon",
+    "standing-split": "Standing Split", "pyramid-pose": "Pyramid Pose", "wide-legged-forward-fold": "Wide-Legged Forward Fold",
+    "forward-fold": "Forward Fold", "half-forward-fold": "Half Forward Fold", "goddess-pose": "Goddess Pose", "horse-pose": "Horse Pose",
+    "tree-pose": "Tree Pose", "eagle-pose": "Eagle Pose", "dancers-pose": "Dancer's Pose", "king-dancer": "King Dancer", "toe-stand": "Toe Stand",
+    "big-toe-pose": "Big Toe Pose", "easy-pose": "Easy Pose", "hero-pose": "Hero Pose", "reclined-hero": "Reclined Hero", "staff-pose": "Staff Pose",
+    "seated-forward-fold": "Seated Forward Fold", "head-to-knee-pose": "Head-to-Knee Pose", "bound-angle": "Bound Angle",
+    "wide-angle-seated-forward-fold": "Wide-Angle Seated Forward Fold", "pigeon-pose": "Pigeon Pose", "king-pigeon": "King Pigeon",
+    "lizard-pose": "Lizard Pose", "cow-face": "Cow Face", "lotus": "Lotus", "half-lotus": "Half Lotus", "firelog": "Firelog",
+    "thread-the-needle": "Thread the Needle", "half-lord-of-the-fishes": "Half Lord of the Fishes", "supine-spinal-twist": "Supine Spinal Twist",
+    "revolved-chair": "Revolved Chair", "cobra": "Cobra", "upward-facing-dog": "Upward-Facing Dog", "locust": "Locust", "bow-pose": "Bow Pose",
+    "camel": "Camel", "bridge-pose": "Bridge Pose", "wheel-pose": "Wheel Pose", "fish-pose": "Fish Pose", "sphinx": "Sphinx",
+    "corpse-pose": "Corpse Pose", "happy-baby": "Happy Baby", "reclined-bound-angle": "Reclined Bound Angle", "legs-up-the-wall": "Legs Up the Wall",
+    "childs-pose": "Child's Pose", "extended-childs-pose": "Extended Child's Pose", "cat-pose": "Cat Pose", "cow-pose": "Cow Pose",
+    "cat-cow": "Cat-Cow", "tabletop": "Tabletop", "banana-pose": "Banana Pose", "melting-heart": "Melting Heart",
+    "downward-facing-dog": "Downward-Facing Dog", "dolphin": "Dolphin", "headstand": "Headstand", "handstand": "Handstand",
+    "shoulder-stand": "Shoulder Stand", "plow-pose": "Plow Pose", "forearm-stand": "Forearm Stand", "crow-pose": "Crow Pose",
+    "crane-pose": "Crane Pose", "side-crow": "Side Crow", "eight-angle-pose": "Eight-Angle Pose", "firefly": "Firefly", "plank": "Plank",
+    "side-plank": "Side Plank", "forearm-plank": "Forearm Plank", "crocodile-pose": "Crocodile Pose", "chaturanga": "Chaturanga",
+    "boat-pose": "Boat Pose", "half-boat": "Half Boat", "low-lunge": "Low Lunge", "high-lunge": "High Lunge", "twisted-lunge": "Twisted Lunge",
+    "half-splits": "Half Splits", "full-splits": "Full Splits", "revolved-half-moon": "Revolved Half Moon", "sugarcane": "Sugarcane",
+    "extended-hand-to-big-toe": "Extended Hand-to-Big-Toe", "skandasana": "Skandasana", "garland-pose": "Garland Pose",
+    "five-pointed-star": "Five-Pointed Star", "upward-salute": "Upward Salute", "standing-side-bend": "Standing Side Bend",
+    "gorilla-pose": "Gorilla Pose", "standing-backbend": "Standing Backbend", "revolved-pyramid": "Revolved Pyramid",
+    "airplane-pose": "Airplane Pose", "standing-pigeon": "Standing Pigeon", "bird-of-paradise": "Bird of Paradise",
+    "seated-side-bend": "Seated Side Bend", "revolved-head-to-knee": "Revolved Head-to-Knee", "marichis-pose": "Marichi's Pose",
+    "heron-pose": "Heron Pose", "gate-pose": "Gate Pose", "bharadvajas-twist": "Bharadvaja's Twist", "thunderbolt": "Thunderbolt",
+    "accomplished-pose": "Accomplished Pose", "compass-pose": "Compass Pose", "tortoise-pose": "Tortoise Pose", "lion-pose": "Lion Pose",
+    "shoelace": "Shoelace", "caterpillar": "Caterpillar", "dragonfly": "Dragonfly", "frog-pose": "Frog Pose", "deer-pose": "Deer Pose",
+    "seal-pose": "Seal Pose", "toe-squat": "Toe Squat", "cat-tail": "Cat Tail", "reclined-hand-to-big-toe": "Reclined Hand-to-Big-Toe",
+    "knees-to-chest": "Knees to Chest", "reclined-pigeon": "Reclined Pigeon", "constructive-rest": "Constructive Rest",
+    "supported-bridge": "Supported Bridge", "supported-fish": "Supported Fish", "windshield-wipers": "Windshield Wipers",
+    "hollow-body": "Hollow Body", "half-frog": "Half Frog", "superman": "Superman", "wild-thing": "Wild Thing",
+    "reverse-tabletop": "Reverse Tabletop", "reverse-plank": "Reverse Plank", "bird-dog": "Bird Dog", "three-legged-dog": "Three-Legged Dog",
+    "tripod-headstand": "Tripod Headstand", "scorpion": "Scorpion", "ear-pressure-pose": "Ear Pressure Pose", "peacock": "Peacock",
+    "flying-pigeon": "Flying Pigeon", "shoulder-pressing-pose": "Shoulder-Pressing Pose", "baby-crow": "Baby Crow", "koundinyasana": "Koundinyasana",
+    "pendant-pose": "Pendant Pose", "scale-pose": "Scale Pose", "standing-separate-leg-head-to-knee": "Standing Separate Leg Head to Knee",
+    "full-locust": "Full Locust", "rabbit-pose": "Rabbit Pose", "half-bound-lotus-forward-fold": "Half Bound Lotus Forward Fold",
+    "three-limbed-forward-fold": "Three-Limbed Forward Fold", "half-bound-lotus-seated-forward-fold": "Half Bound Lotus Seated Forward Fold",
+    "marichyasana-a": "Marichyasana A", "marichyasana-b": "Marichyasana B", "marichyasana-d": "Marichyasana D",
+    "sleeping-tortoise": "Sleeping Tortoise", "embryo-in-the-womb": "Embryo in the Womb", "rooster-pose": "Rooster Pose",
+    "reclining-angle": "Reclining Angle", "both-big-toes-pose": "Both Big Toes Pose", "upward-facing-forward-fold": "Upward-Facing Forward Fold",
+    "ashtanga-bridge": "Ashtanga Bridge", "upward-lotus": "Upward Lotus", "embryo-pose": "Embryo Pose", "uttana-padasana": "Uttana Padasana",
+    "urdhva-dandasana": "Urdhva Dandasana", "bound-lotus": "Bound Lotus", "yoga-mudra": "Yoga Mudra", "noose-pose": "Noose Pose",
+    "full-frog": "Full Frog", "side-bow": "Side Bow", "little-thunderbolt": "Little Thunderbolt", "kapotasana": "Kapotasana",
+    "leg-behind-head": "Leg Behind Head", "yogic-sleep-pose": "Yogic Sleep Pose", "karandavasana": "Karandavasana",
+    "inverted-staff": "Inverted Staff", "revolved-abdomen": "Revolved Abdomen", "side-reclining-leg-lift": "Side-Reclining Leg Lift",
+    "revolved-wide-legged-forward-fold": "Revolved Wide-Legged Forward Fold", "bound-side-angle": "Bound Side Angle", "tiger-pose": "Tiger Pose",
+    "easy-pose-twist": "Easy Pose Twist", "prayer-pose": "Prayer Pose", "baby-cobra": "Baby Cobra", "knees-chest-chin": "Knees Chest Chin",
+    "half-butterfly": "Half Butterfly", "dragon-flying-low": "Dragon Flying Low", "dragon-flying-high": "Dragon Flying High",
+    "winged-dragon": "Winged Dragon", "overhead-dragon": "Overhead Dragon", "twisted-lizard": "Twisted Lizard", "half-saddle": "Half Saddle",
+    "twisted-roots": "Twisted Roots", "ankle-stretch": "Ankle Stretch", "supported-childs-pose": "Supported Child's Pose",
+    "ego-eradicator": "Ego Eradicator", "archer-pose": "Archer Pose", "spinal-flex": "Spinal Flex", "sat-kriya": "Sat Kriya",
+    "stretch-pose": "Stretch Pose", "life-nerve-stretch": "Life Nerve Stretch", "sufi-grind": "Sufi Grind", "fallen-triangle": "Fallen Triangle",
+    "mermaid": "Mermaid", "grasshopper": "Grasshopper", "flying-lizard": "Flying Lizard", "lizard-quad-stretch": "Lizard with Quad Stretch"
+  };
+
+  // ---------------------------------------------------------------- this page's own settings
+
+  var STORE = 'https://apps.apple.com/app/id6762299975';
+
+  // >>> APP STORE CAMPAIGN TOKEN GOES HERE <<<
+  // The provider token, "pt", from App Store Connect (App Analytics, Acquisition, Campaigns). It is
+  // a plain number. Until it is set the links work, and installs from them are not counted.
+  // Set it with: node web/class/tools/set-provider-token.mjs <number>
+  var PROVIDER_TOKEN = '';
+  var CAMPAIGN = 'class-page';
+  // ?card= names the printed card, for test T1 (docs/product/PLAN-2026-12.md, 4a). The page host
+  // counts opens per value. Here it only picks the campaign, so installs can be told apart too.
+  var CARDS = { full: 'class-card-full', playlist: 'class-card-playlist' };
+  var SUPPORT = 'info@jakeawilliams.com';
+  var LONG_TITLE = 36;
+
+  var COPY = {
+    untitled: 'Untitled class',
+    store: 'Get it on the App Store',
+    sharedByLink: 'A class shared by a link',
+    report: 'Report a class',
+    // The same words the app puts in the email (ClassReport.email).
+    reportBody: 'What is wrong with this class?\n\n\n(To show us the class, add its link or a screenshot. It is not included unless you add it.)',
+    withheld: {
+      title: 'This class has words Udana doesn’t show.',
+      lead: 'They are in {fields}, so the whole class is hidden. This page keeps nothing. Close it and the class is gone.',
+      store: 'Udana on the App Store', about: true
+    },
+    bare: {
+      title: 'This page opens a class.',
+      lead: 'A teacher shares a class from Udana as a link or a code on a card. Open that link and the class shows up here: the songs in order, the shape of the class and anything the teacher wrote.',
+      store: 'Udana on the App Store', storeIsMain: true, about: true
+    },
+    malformed: {
+      title: 'This link didn’t arrive whole.',
+      lead: 'Part of it is missing or changed, so the class can’t be shown. Scan the card again, or ask your teacher to send the link once more.',
+      store: 'Get Udana on the App Store', about: true
+    },
+    newer: {
+      title: 'Update Udana to open this class.',
+      lead: 'It was shared from a newer version of the app.',
+      store: 'Update Udana on the App Store', storeIsMain: true, openAgain: true
+    },
+    old: {
+      title: 'This browser is too old to show the class.',
+      lead: 'The class is packed inside the link, and this browser can’t unpack it. Udana can open the same link.',
+      store: 'Get it on the App Store', open: true, alt: true
+    }
+  };
+
+  // ClassTextField, in reading order, and what each is called here.
+  var FIELDS = [
+    ['title', 'the title'], ['teacher', 'the name'], ['intention', 'the intention'], ['reading', 'the reading'],
+    ['poseName', 'a part’s name'], ['cue', 'a cue note'], ['songTitle', 'a song title'], ['songArtist', 'an artist’s name']
+  ];
+
+  // ---------------------------------------------------------------- small helpers
+
+  function own(table, key) {
+    return typeof key === 'string' && Object.prototype.hasOwnProperty.call(table, key);
+  }
+
+  function refusal(kind, version) {
+    var error = new Error(kind);
+    error.kind = kind;
+    if (version !== undefined) error.version = version;
+    return error;
+  }
+
+  // ---------------------------------------------------------------- words: cleaning
+  // ClassTextCleaner.clean, step for step. Both are tested against fixtures/text-cleaner.json.
+
+  function isBlank(point) {
+    return BLANKS.some(function (range) { return point >= range[0] && point <= range[1]; });
+  }
+
+  // Draws nothing at all on its own.
+  function isInvisible(point) {
+    return point === 0xAD || point === 0x34F || point === 0x61C || point === 0x115F || point === 0x1160 || point === 0x17B4 || point === 0x17B5 ||
+      (point >= 0x180B && point <= 0x180F) || (point >= 0x200B && point <= 0x200F) || (point >= 0x2060 && point <= 0x206F) ||
+      (point >= 0xFE00 && point <= 0xFE0F) || point === 0xFEFF || (point >= 0xFFF9 && point <= 0xFFFB) || (point >= 0xE0000 && point <= 0xE0FFF);
+  }
+
+  function isLineBreak(point) {
+    return (point >= 0x0A && point <= 0x0D) || point === 0x85 || point === 0x2028 || point === 0x2029;
+  }
+
+  // Characters that reorder or hide text. U+200C and U+200D stay: Persian, Indic scripts and emoji need them.
+  function isRemoved(point) {
+    return point < 0x20 || (point >= 0x7F && point <= 0x9F) || (point >= 0x202A && point <= 0x202E) || (point >= 0x2066 && point <= 0x2069) ||
+      point === 0x200B || point === 0x2060 || point === 0xFEFF;
+  }
+
+  function readable(text) {
+    var kept = [];
+    var run = 0;
+    var previous = 0;
+    var afterReturn = false;
+    for (var character of text) {
+      var point = character.codePointAt(0);
+      var isFeedAfterReturn = afterReturn && point === 0x0A;
+      afterReturn = point === 0x0D;
+      if (isFeedAfterReturn) continue;
+      if (isLineBreak(point) || point === 0x09) {
+        previous = point === 0x09 ? 0x20 : 0x0A;
+        kept.push(String.fromCharCode(previous));
+        run = 1;
+        continue;
+      }
+      if (isRemoved(point)) continue;
+      var clings = isInvisible(point) || (point >= 0x1F3FB && point <= 0x1F3FF) || /\p{M}/u.test(character) || previous === 0x200D;
+      run = clings ? run + 1 : 1;
+      previous = point;
+      if (run <= LIMITS.longestCharacter) kept.push(character);
+    }
+    return kept;
+  }
+
+  function oneLine(characters) {
+    var line = '';
+    var blanks = [];
+    var flush = function () {
+      if (blanks.length > 0) line += blanks.length === 1 && blanks[0] !== '\n' ? blanks[0] : ' ';
+      blanks = [];
+    };
+    characters.forEach(function (character) {
+      if (isBlank(character.codePointAt(0))) { blanks.push(character); } else { flush(); line += character; }
+    });
+    flush();
+    return line;
+  }
+
+  function hasNothingToSee(text) {
+    for (var character of text) {
+      var point = character.codePointAt(0);
+      if (!isBlank(point) && !isInvisible(point)) return false;
+    }
+    return true;
+  }
+
+  function fewerBreaks(text, limit) {
+    var lines = [];
+    text.split('\n').forEach(function (line) {
+      var isEmpty = hasNothingToSee(line);
+      if (isEmpty && (lines.length === 0 || lines[lines.length - 1] === '')) return;
+      lines.push(isEmpty ? '' : line);
+    });
+    if (lines.length <= limit + 1) return lines.join('\n');
+    var rest = lines.slice(limit + 1).filter(function (line) { return line !== ''; });
+    return [lines.slice(0, limit + 1).join('\n')].concat(rest).join(' ');
+  }
+
+  function trim(text) {
+    var points = Array.from(text);
+    var from = 0;
+    var to = points.length;
+    while (from < to && isBlank(points[from].codePointAt(0))) from += 1;
+    while (to > from && isBlank(points[to - 1].codePointAt(0))) to -= 1;
+    return points.slice(from, to).join('');
+  }
+
+  // Swift counts Characters (what a person sees as one). Without Intl.Segmenter the page counts
+  // code points instead, which can only cut shorter.
+  function clip(text, limit) {
+    var pieces = Array.from(text);
+    if (typeof Intl === 'object' && Intl && typeof Intl.Segmenter === 'function') {
+      pieces = Array.from(new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text), function (piece) { return piece.segment; });
+    }
+    var kept = '';
+    var points = 0;
+    for (var i = 0; i < pieces.length && i < limit; i += 1) {
+      points += Array.from(pieces[i]).length;
+      if (points > limit * LIMITS.codePointsPerCharacter) break;
+      kept += pieces[i];
+    }
+    return kept;
+  }
+
+  function cleanText(text, rule) {
+    var characters = readable(text);
+    var clean = trim(rule[1] === 0 ? oneLine(characters) : fewerBreaks(characters.join(''), rule[1]));
+    return hasNothingToSee(clean) ? '' : trim(clip(clean, rule[0]));
+  }
+
+  // ---------------------------------------------------------------- words: the filter
+  // ClassTextFilter. Both are tested against fixtures/text-filter.json.
+
+  function wordList(packed) {
+    var binary = atob(packed);
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes).split('\n').filter(Boolean);
+  }
+
+  var WORDS = {
+    everywhere: wordList(FILTER.everywhere), inTheTeachersWords: wordList(FILTER.inTheTeachersWords),
+    anywhereInAWord: wordList(FILTER.anywhereInAWord), notInATitle: wordList(FILTER.notInATitle)
+  };
+
+  function folded(text) {
+    var words = ' ';
+    for (var character of text.normalize('NFKC').toLowerCase()) {
+      if (isInvisible(character.codePointAt(0))) continue;
+      if (/[\p{L}\p{M}\p{N}]/u.test(character)) words += character; else if (words.slice(-1) !== ' ') words += ' ';
+    }
+    return words.slice(-1) === ' ' ? words : words + ' ';
+  }
+
+  function isBlocked(text, fieldName) {
+    if (!text) return false;
+    if ((fieldName === 'title' || fieldName === 'teacher') && WORDS.notInATitle.some(function (part) { return text.includes(part); })) return true;
+    var plain = folded(text);
+    var holds = function (word) { return plain.includes(' ' + word + ' '); };
+    if (WORDS.anywhereInAWord.some(function (part) { return plain.includes(part); })) return true;
+    if (WORDS.everywhere.some(holds)) return true;
+    return fieldName !== 'songTitle' && fieldName !== 'songArtist' && WORDS.inTheTeachersWords.some(holds);
+  }
+
+  // ClassTextFilter.blockedFields(in:)
+  function blockedFields(shared) {
+    var texts = {
+      title: [shared.title], teacher: [shared.teacher], intention: [shared.intention], reading: [shared.reading],
+      poseName: shared.poses.map(function (pose) { return pose.name; }), cue: shared.poses.map(function (pose) { return pose.cue; }),
+      songTitle: shared.songs.map(function (song) { return song.title; }), songArtist: shared.songs.map(function (song) { return song.artist; })
+    };
+    return FIELDS.map(function (entry) { return entry[0]; }).filter(function (name) {
+      return texts[name].some(function (text) { return isBlocked(text, name); });
+    });
+  }
+
+  function fieldList(names) {
+    var words = FIELDS.filter(function (entry) { return names.indexOf(entry[0]) >= 0; }).map(function (entry) { return entry[1]; });
+    if (words.length < 3) return words.join(' and ');
+    return words.slice(0, -1).join(', ') + ', and ' + words[words.length - 1];
+  }
+
+  function clamp(value, range) {
+    return Math.min(range[1], Math.max(range[0], value));
+  }
+
+  // ---------------------------------------------------------------- unpacking
+
+  // ClassShareCodec.data(base64URL:). Only the base64url alphabet, no padding.
+  function base64urlToBytes(text) {
+    if (typeof text !== 'string' || !/^[A-Za-z0-9_-]*$/.test(text) || text.length % 4 === 1) return null;
+    var binary;
+    try {
+      binary = atob(text.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((text.length + 3) % 4));
+    } catch (error) {
+      return null;
+    }
+    var bytes = new Uint8Array(binary.length);
+    for (var i = 0; i < binary.length; i += 1) bytes[i] = binary.charCodeAt(i);
+    return bytes;
+  }
+
+  // Raw DEFLATE (NSData .zlib). Reads the output a piece at a time and stops as soon as it passes
+  // the app's limit, so a small link that unpacks to gigabytes cannot hang the tab.
+  async function inflate(bytes) {
+    var stream;
+    try {
+      stream = new DecompressionStream('deflate-raw');
+    } catch (error) {
+      throw refusal('old');
+    }
+    var writer = stream.writable.getWriter();
+    var reader = stream.readable.getReader();
+    var ignore = function () {};
+    writer.write(bytes).catch(ignore);
+    writer.close().catch(ignore);
+    var pieces = [];
+    var total = 0;
+    try {
+      for (;;) {
+        var step = await reader.read();
+        if (step.done) break;
+        total += step.value.byteLength;
+        if (total > MAX_DECODED_BYTES) throw refusal('tooLarge');
+        pieces.push(step.value);
+      }
+    } catch (error) {
+      reader.cancel().catch(ignore);
+      writer.abort().catch(ignore);
+      throw error && error.kind ? error : refusal('malformed');
+    }
+    var whole = new Uint8Array(total);
+    var offset = 0;
+    for (var piece of pieces) {
+      whole.set(piece, offset);
+      offset += piece.byteLength;
+    }
+    return whole;
+  }
+
+  // Two things JSON.parse lets through that the app does not read the same way: a key written
+  // twice in one object (the app keeps the first, JSON.parse the last) and nesting past MAX_DEPTH.
+  // Runs only on text JSON.parse has already accepted.
+  function hasOneReading(text) {
+    var stack = [];
+    var i = 0;
+    while (i < text.length) {
+      var character = text[i];
+      var top = stack[stack.length - 1];
+      if (character === '"') {
+        var end = i + 1;
+        while (text[end] !== '"') end += text[end] === '\\' ? 2 : 1;
+        if (top && top.wantsKey) {
+          var key = JSON.parse(text.slice(i, end + 1));
+          if (top.keys.has(key)) return false;
+          top.keys.add(key);
+          top.wantsKey = false;
+        }
+        i = end + 1;
+        continue;
+      }
+      if (character === '{' || character === '[') {
+        stack.push(character === '{' ? { keys: new Set(), wantsKey: true } : null);
+        if (stack.length > MAX_DEPTH) return false;
+      } else if (character === '}' || character === ']') {
+        stack.pop();
+      } else if (character === ',' && top) {
+        top.wantsKey = true;
+      }
+      i += 1;
+    }
+    return true;
+  }
+
+  var LONE_SURROGATE = /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/;
+
+  // The app cannot decode a string with half a surrogate pair in it; JSON.parse can.
+  function wellFormed(value) {
+    if (typeof value === 'string') return !LONE_SURROGATE.test(value);
+    if (value === null || typeof value !== 'object') return true;
+    if (Array.isArray(value)) return value.every(wellFormed);
+    return Object.keys(value).every(function (key) { return wellFormed(key) && wellFormed(value[key]); });
+  }
+
+  // What JSONDecoder accepts for each Swift type in SharedClass.
+  function isObject(value) { return value !== null && typeof value === 'object' && !Array.isArray(value); }
+  // Int: a whole number inside Int64. 2^63 itself is refused, and so is anything a double rounds to it.
+  function isInt(value) { return typeof value === 'number' && Number.isInteger(value) && value >= -9223372036854775808 && value < 9223372036854775808; }
+  function isText(value) { return typeof value === 'string'; }
+  function isUUID(value) { return isText(value) && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value); }
+  function absent(value) { return value === undefined || value === null; }
+  function optional(value, test) { return absent(value) || test(value); }
+  function need(ok) { if (!ok) throw refusal('malformed'); }
+  function field(object, key) { return own(object, key) ? object[key] : undefined; }
+
+  // Reads the JSON of a SharedClass (short keys, SharedClass.CodingKeys) into the page's model.
+  // A required key that is missing, null or the wrong type refuses the whole class, as Codable does.
+  function parseClass(text) {
+    var raw;
+    try {
+      raw = JSON.parse(text);
+    } catch (error) {
+      throw refusal('malformed');
+    }
+    need(isObject(raw) && hasOneReading(text) && wellFormed(raw));
+    var version = field(raw, 'v');
+    need(isInt(version));
+    // Before anything else: a newer format may not have today's fields. There was never a version 0.
+    need(version >= 1);
+    if (version > CURRENT_VERSION) throw refusal('newer', version);
+    var id = field(raw, 'id');
+    var title = field(raw, 't');
+    var teacher = field(raw, 'by');
+    var style = field(raw, 'st');
+    var minutes = field(raw, 'm');
+    var theme = field(raw, 'th');
+    var intention = field(raw, 'in');
+    var reading = field(raw, 'rd');
+    var poses = field(raw, 'p');
+    var songs = field(raw, 's');
+    var sharedAt = field(raw, 'at');
+    need(isUUID(id) && isText(title) && isText(teacher) && isInt(minutes) && isText(intention) && isText(reading));
+    need(optional(style, isText) && optional(theme, isText));
+    need(Array.isArray(poses) && Array.isArray(songs) && typeof sharedAt === 'number' && isFinite(sharedAt));
+    return {
+      version: version,
+      id: id.toUpperCase(),
+      title: title,
+      teacher: teacher,
+      style: absent(style) ? null : style,
+      minutes: minutes,
+      theme: absent(theme) ? null : theme,
+      intention: intention,
+      reading: reading,
+      poses: poses.map(function (pose) {
+        need(isObject(pose));
+        var poseID = field(pose, 'i');
+        var name = field(pose, 'n');
+        var phase = field(pose, 'p');
+        var breaths = field(pose, 'b');
+        var seconds = field(pose, 's');
+        var sided = field(pose, 'd');
+        var rounds = field(pose, 'r');
+        var cue = field(pose, 'c');
+        need(PHASES.some(function (known) { return known.key === phase; }) && typeof sided === 'boolean' && isInt(rounds));
+        need(optional(poseID, isText) && optional(name, isText) && optional(cue, isText) && optional(breaths, isInt) && optional(seconds, isInt));
+        return {
+          id: absent(poseID) ? null : poseID,
+          name: absent(name) ? null : name,
+          phase: phase,
+          breaths: absent(breaths) ? null : breaths,
+          seconds: absent(seconds) ? null : seconds,
+          sided: sided,
+          rounds: rounds,
+          cue: absent(cue) ? null : cue
+        };
+      }),
+      songs: songs.map(function (song) {
+        need(isObject(song));
+        var songTitle = field(song, 't');
+        var artist = field(song, 'a');
+        var length = field(song, 's');
+        var musicID = field(song, 'm');
+        need(isText(songTitle) && isText(artist) && isInt(length) && optional(musicID, isText));
+        return { title: songTitle, artist: artist, seconds: length, appleMusicID: absent(musicID) ? null : musicID };
+      }),
+      sharedAt: sharedAt
+    };
+  }
+
+  // SharedClass.sanitized(), field for field.
+  function sanitize(shared) {
+    var texts = LIMITS.texts;
+    var numbers = LIMITS.numbers;
+    function maybe(value, rule) { return value === null ? null : cleanText(value, rule); }
+    return {
+      version: shared.version,
+      id: shared.id,
+      title: cleanText(shared.title, texts.title),
+      teacher: cleanText(shared.teacher, texts.teacher),
+      style: maybe(shared.style, texts.style),
+      minutes: clamp(shared.minutes, numbers.minutes),
+      theme: maybe(shared.theme, texts.theme),
+      intention: cleanText(shared.intention, texts.intention),
+      reading: cleanText(shared.reading, texts.reading),
+      poses: shared.poses.slice(0, LIMITS.poses).map(function (pose) {
+        return {
+          id: maybe(pose.id, texts.poseID),
+          name: maybe(pose.name, texts.poseName),
+          phase: pose.phase,
+          breaths: pose.breaths === null ? null : clamp(pose.breaths, numbers.breaths),
+          seconds: pose.seconds === null ? null : clamp(pose.seconds, numbers.poseSeconds),
+          sided: pose.sided,
+          rounds: clamp(pose.rounds, numbers.rounds),
+          cue: maybe(pose.cue, texts.cue)
+        };
+      }),
+      songs: shared.songs.slice(0, LIMITS.songs).map(function (song) {
+        return {
+          title: cleanText(song.title, texts.songTitle),
+          artist: cleanText(song.artist, texts.songArtist),
+          seconds: clamp(song.seconds, numbers.songSeconds),
+          appleMusicID: song.appleMusicID !== null && /^[0-9]{1,20}$/.test(song.appleMusicID) ? song.appleMusicID : null
+        };
+      }),
+      // Zero stands for "no date".
+      sharedAt: shared.sharedAt >= numbers.sharedAt[0] && shared.sharedAt < numbers.sharedAt[1] ? shared.sharedAt : 0
+    };
+  }
+
+  // ClassShareCodec.decode, in the same order. Never throws:
+  // resolves to { kind: 'class', shared } or to the reason the link is refused.
+  async function decodePayload(payload) {
+    try {
+      if (typeof payload !== 'string' || payload === '') throw refusal('malformed');
+      if (payload.length > MAX_PAYLOAD_CHARACTERS) throw refusal('tooLarge');
+      var packed = base64urlToBytes(payload);
+      if (!packed || packed.length === 0) throw refusal('malformed');
+      if (typeof DecompressionStream !== 'function') throw refusal('old');
+      var bytes = await inflate(packed);
+      var text;
+      try {
+        text = new TextDecoder('utf-8', { fatal: true }).decode(bytes);
+      } catch (error) {
+        throw refusal('malformed');
+      }
+      return { kind: 'class', shared: sanitize(parseClass(text)) };
+    } catch (error) {
+      if (error && error.kind === 'newer') return { kind: 'newer', version: error.version };
+      return { kind: error && error.kind ? error.kind : 'malformed' };
+    }
+  }
+
+  // ---------------------------------------------------------------- from a class to what is shown
+
+  // ClassMood.make(from:) and ClassMood.leading: the style sets the
+  // base, the theme adds 2, the most points wins, and a tie goes to the name that sorts first.
+  function moodFor(style, theme) {
+    var points = {};
+    var base = own(BASE_POINTS, style) ? BASE_POINTS[style] : UNKNOWN_STYLE;
+    base.forEach(function (entry) { points[entry[0]] = (points[entry[0]] || 0) + entry[1]; });
+    if (own(THEME_MOOD, theme)) points[THEME_MOOD[theme]] = (points[THEME_MOOD[theme]] || 0) + 2;
+    return Object.keys(points).sort(function (a, b) {
+      return points[a] !== points[b] ? points[b] - points[a] : (a < b ? -1 : 1);
+    })[0];
+  }
+
+  function plural(count, one, many) {
+    return count + ' ' + (count === 1 ? one : many);
+  }
+
+  // FitWording.duration, Shared/Services/Teach/ClassPlanEditing.swift
+  function durationText(seconds) {
+    var total = Math.max(0, Math.round(seconds));
+    var minutes = Math.floor(total / 60);
+    var rest = total % 60;
+    if (minutes === 0) return rest + ' sec';
+    if (rest === 0) return minutes + ' min';
+    return minutes + ' min ' + rest + ' sec';
+  }
+
+  // TeacherClassCard.hold(of:), Udana/Views/Teach/TeacherClassCard.swift. The app marks a
+  // two-sided pose with a symbol; here it is said in words.
+  function holdText(pose) {
+    var base = pose.seconds !== null ? durationText(pose.seconds) : plural(pose.breaths === null ? 5 : pose.breaths, 'breath', 'breaths');
+    if (pose.rounds > 1) base += ' × ' + pose.rounds;
+    return pose.sided ? base + ', both sides' : base;
+  }
+
+  // TeacherClassCard.name(of:)
+  function poseName(pose) {
+    if (pose.name) return pose.name;
+    var key = pose.id !== null && pose.id.indexOf('pose.') === 0 ? pose.id.slice(5) : null;
+    return own(POSES, key) ? POSES[key] : 'Pose';
+  }
+
+  // ClassPlanTimeline.totalDuration, Shared/Services/Teach/ClassPlanTimeline.swift, at
+  // PlanPacing's default of 5 seconds a breath (PlanPacing.secondsPerBreath). Used only for the width of a step.
+  function poseSeconds(pose) {
+    var hold = pose.seconds !== null ? pose.seconds : (pose.breaths === null ? 5 : pose.breaths) * 5;
+    return hold * pose.rounds * (pose.sided ? 2 : 1);
+  }
+
+  function clockText(seconds) {
+    if (seconds <= 0) return '';
+    var rest = seconds % 60;
+    return Math.floor(seconds / 60) + ':' + (rest < 10 ? '0' : '') + rest;
+  }
+
+  function sharedOn(sharedAt, now) {
+    // SharedClass.shareDate(now:): only a date that could be true, after links existed and not in the future.
+    if (!(sharedAt >= LIMITS.numbers.sharedAt[0] && sharedAt <= now + 172800)) return '';
+    try {
+      // SharedClass.shareDateTimeZone: noon UTC is a date, drawn in UTC. 1.8.0 sent the exact moment.
+      var zone = sharedAt % 86400 === 43200 ? { timeZone: 'UTC' } : {};
+      return new Date(sharedAt * 1000).toLocaleDateString('en-US', Object.assign({ year: 'numeric', month: 'long', day: 'numeric' }, zone));
+    } catch (error) {
+      return '';
+    }
+  }
+
+  // Everything the page shows for a class, as plain text and numbers.
+  function viewModel(shared, now) {
+    var kind = [];
+    if (own(STYLE_NAMES, shared.style)) kind.push(STYLE_NAMES[shared.style]);
+    if (own(THEME_NAMES, shared.theme)) kind.push('Theme: ' + THEME_NAMES[shared.theme]);
+    var phases = [];
+    PHASES.forEach(function (phase) {
+      var parts = shared.poses.filter(function (pose) { return pose.phase === phase.key; });
+      if (parts.length === 0) return;
+      phases.push({
+        title: phase.title,
+        effort: phase.effort,
+        weight: Math.max(1, parts.reduce(function (sum, pose) { return sum + poseSeconds(pose); }, 0)),
+        count: plural(parts.length, 'part', 'parts'),
+        parts: parts.map(function (pose) { return { name: poseName(pose), hold: holdText(pose), cue: pose.cue || '' }; })
+      });
+    });
+    var date = sharedOn(shared.sharedAt, now);
+    return {
+      mood: moodFor(shared.style, shared.theme),
+      title: shared.title || COPY.untitled,
+      long: shared.title.length > LONG_TITLE,
+      name: shared.teacher,
+      sharedOn: date ? 'Shared on ' + date : COPY.sharedByLink,
+      minutes: shared.minutes,
+      songCount: shared.songs.length,
+      kind: kind.join(' · '),
+      intention: shared.intention,
+      songsHeading: shared.songs.length === 0 ? 'Songs' : plural(shared.songs.length, 'song', 'songs') + ', in order',
+      songs: shared.songs.map(function (song, index) {
+        return { number: String(index + 1), title: song.title, artist: song.artist, length: clockText(song.seconds) };
+      }),
+      phases: phases,
+      reading: shared.reading
+    };
+  }
+
+  // ---------------------------------------------------------------- links
+
+  // ClassShareLink.appURL(for:): udana://class with the same fragment.
+  function appLink(payload) {
+    return 'udana://class#c=' + payload;
+  }
+
+  function storeLink(card) {
+    var campaign = own(CARDS, card) ? CARDS[card] : CAMPAIGN;
+    return STORE + '?' + (PROVIDER_TOKEN ? 'pt=' + PROVIDER_TOKEN + '&ct=' + campaign + '&mt=8' : 'ct=' + campaign);
+  }
+
+  // ClassReport.reference(for:), Shared/Services/Teach/ClassShareCodec.swift: the same for the same
+  // class, whoever shared it and whenever, so reports can be put together without the class being sent.
+  function classReference(shared) {
+    var encoder = new TextEncoder();
+    var text = '';
+    var add = function (value) {
+      text += value === null ? '-' : encoder.encode(String(value)).length + ':' + value;
+    };
+    [shared.title, shared.teacher, shared.style, shared.minutes, shared.theme, shared.intention, shared.reading, shared.poses.length].forEach(add);
+    shared.poses.forEach(function (pose) {
+      [pose.id, pose.name, pose.phase, pose.breaths, pose.seconds, pose.sided ? 1 : 0, pose.rounds, pose.cue].forEach(add);
+    });
+    add(shared.songs.length);
+    shared.songs.forEach(function (song) { [song.title, song.artist, song.seconds, song.appleMusicID].forEach(add); });
+    var bytes = encoder.encode(text);
+    // FNV-1a, 32 bits, from two starting points.
+    return [0x811C9DC5, 0x1F3D5B79].map(function (start) {
+      var hash = start;
+      bytes.forEach(function (byte) { hash = Math.imul(hash ^ byte, 0x01000193) >>> 0; });
+      return ('0000000' + hash.toString(16)).slice(-8);
+    }).join('-');
+  }
+
+  // An email the person reads and sends. A class this page can't read has no reference.
+  function reportLink(reference) {
+    var subject = COPY.report + (reference ? ' (' + reference + ')' : '');
+    return 'mailto:' + SUPPORT + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(COPY.reportBody);
+  }
+
+  // ---------------------------------------------------------------- which state the address is in
+
+  function readLocation(location) {
+    var hash = typeof location.hash === 'string' ? location.hash : '';
+    var search = typeof location.search === 'string' ? location.search : '';
+    var query = new URLSearchParams(search);
+    var card = query.get('card');
+    return {
+      // ClassShareLink.reference(from:) reads "c=" at the start of the fragment.
+      payload: hash.indexOf('#c=') === 0 ? hash.slice(3) : null,
+      // Something was meant as a class link but is not one this page reads: another fragment, or
+      // the class in the query string, where the page host would have seen it.
+      stray: (hash.length > 1 && hash.indexOf('#c=') !== 0) || query.has('c'),
+      card: own(CARDS, card) ? card : null
+    };
+  }
+
+  async function stateFor(location) {
+    var address = readLocation(location);
+    if (address.payload === null) return { view: address.stray ? 'malformed' : 'bare', card: address.card };
+    var result = await decodePayload(address.payload);
+    if (result.kind === 'class') {
+      var blocked = blockedFields(result.shared);
+      var reference = classReference(result.shared);
+      if (blocked.length > 0) return { view: 'withheld', card: address.card, fields: blocked, reference: reference };
+      return { view: 'class', card: address.card, payload: address.payload, shared: result.shared, reference: reference };
+    }
+    if (result.kind === 'newer' || result.kind === 'old') return { view: result.kind, card: address.card, payload: address.payload };
+    return { view: 'malformed', card: address.card };
+  }
+
+  // ---------------------------------------------------------------- drawing
+  // Text goes in through textContent only. Nothing here parses a string as markup.
+
+  function make(document, tag, className, text) {
+    var element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  }
+
+  function empty(element) {
+    while (element.firstChild) element.removeChild(element.firstChild);
+  }
+
+  function show(element, visible) {
+    element.hidden = !visible;
+  }
+
+  function setText(element, text) {
+    element.textContent = text;
+    show(element, text !== '');
+  }
+
+  function render(document, state, options) {
+    var get = function (id) { return document.getElementById(id); };
+    var isClass = state.view === 'class';
+    var copy = isClass ? null : COPY[state.view];
+    var model = isClass ? viewModel(state.shared, options && options.now ? options.now : Date.now() / 1000) : null;
+    var top = get('top');
+    var title = get('title');
+
+    top.className = isClass ? 'block mood-' + model.mood : 'plain';
+    get('sheet').className = isClass ? 'sheet' : 'sheet flat';
+    show(get('kicker'), isClass);
+    title.textContent = isClass ? model.title : copy.title;
+    title.className = isClass && model.long ? 'long' : '';
+    get('name').textContent = isClass ? model.name : '';
+    show(get('by'), isClass && model.name !== '');
+    get('kicker').textContent = isClass ? model.sharedOn : '';
+    setText(get('kind'), isClass ? model.kind : '');
+    setText(get('lead'), isClass ? '' : copy.lead.replace('{fields}', fieldList(state.fields || [])));
+    document.title = isClass ? model.title + ' · Udana' : 'A class shared from Udana';
+
+    var facts = get('facts');
+    empty(facts);
+    if (isClass) {
+      [[model.minutes, 'min'], [model.songCount, model.songCount === 1 ? 'song' : 'songs']].forEach(function (pair) {
+        if (pair[1] !== 'min' && pair[0] === 0) return;
+        var fact = make(document, 'span', 'fact');
+        fact.appendChild(make(document, 'b', '', String(pair[0])));
+        fact.appendChild(make(document, 'span', '', pair[1]));
+        facts.appendChild(fact);
+      });
+    }
+    show(facts, isClass);
+
+    // The one action, and the way in for people without the app.
+    var open = get('open');
+    var store = get('store');
+    var canOpen = Boolean(state.payload) && (isClass || copy.open === true);
+    if (canOpen) open.setAttribute('href', appLink(state.payload)); else open.removeAttribute('href');
+    show(open, canOpen);
+    show(get('alt'), isClass || copy.alt === true);
+    store.setAttribute('href', storeLink(state.card));
+    store.textContent = isClass ? COPY.store : copy.store;
+    store.className = !isClass && copy.storeIsMain ? 'go' : 'store';
+    show(get('about'), !isClass && copy.about === true);
+    var openAgain = get('open-again');
+    var canOpenAgain = Boolean(state.payload) && !isClass && copy.openAgain === true;
+    if (canOpenAgain) openAgain.setAttribute('href', appLink(state.payload)); else openAgain.removeAttribute('href');
+    show(openAgain, canOpenAgain);
+
+    // Whenever there is a class behind the link, shown or not, it can be reported.
+    var hasClass = isClass || Boolean(state.payload) || state.view === 'withheld';
+    show(get('strip'), hasClass);
+    ['report', 'report-again'].forEach(function (id) {
+      var report = get(id);
+      if (hasClass) report.setAttribute('href', reportLink(state.reference)); else report.removeAttribute('href');
+      show(report, hasClass);
+    });
+    setText(get('reference'), hasClass ? 'Report opens an email you send yourself. No mail app? Write to ' + SUPPORT +
+      (state.reference ? ' and include ' + state.reference + '.' : '.') : '');
+
+    var songs = get('songs');
+    var arc = get('arc');
+    var phases = get('phases');
+    empty(songs);
+    empty(arc);
+    empty(phases);
+    show(get('content'), isClass);
+    if (isClass) {
+      setText(get('intention'), model.intention);
+      show(get('say'), model.intention !== '');
+
+      get('songs-heading').textContent = model.songsHeading;
+      model.songs.forEach(function (song) {
+        var row = make(document, 'li');
+        var number = make(document, 'span', 'n', song.number);
+        number.setAttribute('aria-hidden', 'true');
+        row.appendChild(number);
+        row.appendChild(make(document, 'span', 't', song.title));
+        row.appendChild(make(document, 'span', 'd', song.length));
+        if (song.artist) row.appendChild(make(document, 'span', 'a', song.artist));
+        songs.appendChild(row);
+      });
+      show(songs, model.songs.length > 0);
+      show(get('no-songs'), model.songs.length === 0);
+
+      model.phases.forEach(function (phase) {
+        var bar = make(document, 'i', phase.effort);
+        bar.style.flexGrow = String(phase.weight);
+        arc.appendChild(bar);
+
+        var row = make(document, 'li');
+        var details = make(document, 'details');
+        var summary = make(document, 'summary');
+        summary.appendChild(make(document, 'span', 'ph', phase.title));
+        summary.appendChild(make(document, 'span', 'ct', phase.count));
+        details.appendChild(summary);
+        var parts = make(document, 'ol', 'parts');
+        parts.setAttribute('role', 'list');
+        phase.parts.forEach(function (part) {
+          var item = make(document, 'li');
+          item.appendChild(make(document, 'span', '', part.name));
+          item.appendChild(make(document, 'span', 'h', part.hold));
+          if (part.cue) item.appendChild(make(document, 'span', 'q', part.cue));
+          parts.appendChild(item);
+        });
+        details.appendChild(parts);
+        row.appendChild(details);
+        phases.appendChild(row);
+      });
+      show(get('shape'), model.phases.length > 0);
+
+      setText(get('reading'), model.reading);
+      show(get('reading-section'), model.reading !== '');
+    }
+    show(get('page'), true);
+  }
+
+  // Reads the address, decides the state and draws it. Resolves to the state, for tests.
+  async function start(document, location, options) {
+    var state;
+    try {
+      state = await stateFor(location);
+    } catch (error) {
+      state = { view: 'malformed', card: null };
+    }
+    try {
+      render(document, state, options);
+    } catch (error) {
+      // Whatever went wrong while drawing a class, the visitor still gets a page and a way to the app.
+      state = { view: 'malformed', card: null };
+      render(document, state, options);
+    }
+    return state;
+  }
+
+  return {
+    CURRENT_VERSION: CURRENT_VERSION, MAX_PAYLOAD_CHARACTERS: MAX_PAYLOAD_CHARACTERS, MAX_DECODED_BYTES: MAX_DECODED_BYTES,
+    MAX_DEPTH: MAX_DEPTH, LIMITS: LIMITS, PHASES: PHASES, STYLE_NAMES: STYLE_NAMES, THEME_NAMES: THEME_NAMES, POSES: POSES,
+    CARDS: CARDS, PROVIDER_TOKEN: PROVIDER_TOKEN, COPY: COPY, BLANKS: BLANKS, FILTER: FILTER, FIELDS: FIELDS,
+    trim: trim, clip: clip, cleanText: cleanText, folded: folded, isBlocked: isBlocked, blockedFields: blockedFields, classReference: classReference, base64urlToBytes: base64urlToBytes, parseClass: parseClass, sanitize: sanitize,
+    decodePayload: decodePayload, moodFor: moodFor, holdText: holdText, viewModel: viewModel, appLink: appLink,
+    storeLink: storeLink, reportLink: reportLink, readLocation: readLocation, stateFor: stateFor, render: render, start: start
+  };
+})();
+
+if (typeof document !== 'undefined' && document) {
+  UdanaClassPage.start(document, location);
+  // The class is in the fragment, so a new fragment is a new class.
+  window.addEventListener('hashchange', function () { UdanaClassPage.start(document, location); });
+}
+</script>
+</body>
+</html>
