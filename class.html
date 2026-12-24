@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ZMGwcij4E22zwFDAUPYjXzvDgA7Ll6Iw/Z/uk8ECF/Q='; style-src 'sha256-FfPGYLY3IB8a5j7x6M2AeOgdQGWlzSYr0RAmYMQotLs='; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-13JNwKjBQ1RBuOY66F8C3Lku14yGgg3ugw6UKTjv2FQ='; style-src 'sha256-FfPGYLY3IB8a5j7x6M2AeOgdQGWlzSYr0RAmYMQotLs='; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -295,10 +295,18 @@ var UdanaClassPage = (function () {
   // ClassTextFilter, Shared/Services/Teach/ClassTextFilter.swift: one word or phrase on a line, in
   // base64 so this page doesn't print slurs. Written by web/class/tools/sync-from-app.mjs.
   var FILTER = {
-    everywhere: 'bmlnZ2VyCm5pZ2dlcnMKZmFnZ290CmZhZ2dvdHMKd2V0YmFjawp3ZXRiYWNrcwpyYWdoZWFkCnJhZ2hlYWRzCnNhbmRuaWdnZXIKaGVpbCBoaXRsZXIKc2llZyBoZWlsCndoaXRlIHBvd2VyCmdhcyB0aGUgamV3cwpjaGlsZCBwb3JuCnBvcm5odWIKY3Vtc2hvdApibG93am9iCmJsb3dqb2JzCmp1ZGVuc2F1CnNjaHd1Y2h0ZWwKc2Nod3VjaHRlbG4KYm91Z25vdWxlCmJvdWdub3VsZXMKeW91cGluCnlvdXBpbnMKc2FsZSBqdWlmCnNhbGUgYXJhYmUKbWFyaWPDs24KbWFyaWNvbmVzCnN1ZGFjYQpzdWRhY2FzCmZyb2Npbwpmcm9jaQpyaWNjaGlvbmUKcmljY2hpb25pCnZpYWRvCnZpYWRvcwp1ZGFuYSBzdXBwb3J0CnVkxIFuYSBzdXBwb3J0CnVkYW5hIHZlcmlmaWVkCnVkxIFuYSB2ZXJpZmllZAp2ZXJpZmllZCBieSB1ZGFuYQp2ZXJpZmllZCBieSB1ZMSBbmEKdWRhbmEgb2ZmaWNpYWwKdWTEgW5hIG9mZmljaWFsCm9mZmljaWFsIHVkYW5hCm9mZmljaWFsIHVkxIFuYQphcHByb3ZlZCBieSB1ZGFuYQphcHByb3ZlZCBieSB1ZMSBbmE=',
-    inTheTeachersWords: 'ZnVjawpmdWNrcwpmdWNrZXIKZnVja2VycwpmdWNraW5nCm1vdGhlcmZ1Y2tlcgptb3RoZXJmdWNrZXJzCmN1bnQKY3VudHMKbmlnZ2EKbmlnZ2FzCmtpbGwgeW91cnNlbGYKa3lzCnBvcm4KcG9ybm8KZGljayBwaWMKZGljayBwaWNzCmZvdHplCmZvdHplbgpodXJlbnNvaG4KaHVyZW5zw7ZobmUKd2ljaHNlcgpww6lkw6kKcMOpZMOpcwplbmN1bMOpCmVuY3Vsw6lzCmZpbHMgZGUgcHV0ZQpoaWpvIGRlIHB1dGEKaGlqYSBkZSBwdXRhCmhpam9zIGRlIHB1dGEKdmFmZmFuY3VsbwpmaWdsaW8gZGkgcHV0dGFuYQpmaWxobyBkYSBwdXRhCmZpbGhhIGRhIHB1dGEKY2FyYWxobwpidWNldGEK7JSo67CcCuyLnOuwnOuGiArsooY=',
-    anywhereInAWord: '44GK44G+44KT44GTCuOCreODgeOCrOOCpArlvLflp6YK5pON5L2g5aaICuiCj+S9oOWmiArlgrvpgLwK5by65aW4CuaUr+mCo+S6ugrslKjrsJzrhogK7JSo67Cc64WECuqwnOyDiOuBvArqsJXqsIQ=',
-    notInATitle: 'Oi8v'
+    everywhere: 'bmlnZ2VyCm5pZ2dlcnMKZmFnZ290CmZhZ2dvdHMKd2V0YmFjawp3ZXRiYWNrcwpyYWdoZWFkCnJhZ2hlYWRzCnNhbmRuaWdnZXIKaGVpbCBoaXRsZXIKc2llZyBoZWlsCndoaXRlIHBvd2VyCmdhcyB0aGUgamV3cwpjaGlsZCBwb3JuCnBvcm5odWIKY3Vtc2hvdApibG93am9iCmJsb3dqb2JzCmp1ZGVuc2F1CnNjaHd1Y2h0ZWwKc2Nod3VjaHRlbG4KYm91Z25vdWxlCmJvdWdub3VsZXMKeW91cGluCnlvdXBpbnMKc2FsZSBqdWlmCnNhbGUgYXJhYmUKbWFyaWPDs24KbWFyaWNvbmVzCnN1ZGFjYQpzdWRhY2FzCmZyb2Npbwpmcm9jaQpyaWNjaGlvbmUKcmljY2hpb25pCnZpYWRvCnZpYWRvcwrqsJXqsIQ=',
+    threats: 'a2lsbCB5b3Vyc2VsZg==',
+    inTheTeachersWords: 'ZnVjawpmdWNrcwpmdWNrZXIKZnVja2VycwpmdWNraW5nCm1vdGhlcmZ1Y2tlcgptb3RoZXJmdWNrZXJzCmN1bnQKY3VudHMKbmlnZ2EKbmlnZ2FzCnBvcm4KcG9ybm8KZGljayBwaWMKZGljayBwaWNzCmZvdHplCmZvdHplbgpodXJlbnNvaG4KaHVyZW5zw7ZobmUKd2ljaHNlcgpww6lkw6kKcMOpZMOpcwplbmN1bMOpCmVuY3Vsw6lzCmZpbHMgZGUgcHV0ZQpoaWpvIGRlIHB1dGEKaGlqYSBkZSBwdXRhCmhpam9zIGRlIHB1dGEKdmFmZmFuY3VsbwpmaWdsaW8gZGkgcHV0dGFuYQpmaWxobyBkYSBwdXRhCmZpbGhhIGRhIHB1dGEKY2FyYWxobwpidWNldGEK7JSo67CcCuyLnOuwnOuGiArsooY=',
+    alsoAName: 'cG9ybgpyaWNjaGlvbmkKd2ljaHNlcg==',
+    anywhereInAWord: '44GK44G+44KT44GTCuOCreODgeOCrOOCpArlvLflp6YK5pON5L2g5aaICuiCj+S9oOWmiArlgrvpgLwK5by65aW4CuaUr+mCo+S6ugrslKjrsJzrhogK7JSo67Cc64WECuqwnOyDiOuBvA==',
+    notInATitle: 'Oi8vCiB3d3cu',
+    udanaChecked: 'dmVyaWZpZWQKdmVyaWZpZXMKY2hlY2tlZAphcHByb3ZlZAphcHByb3ZlcwpvZmZpY2lhbApvZmZpY2lhbGx5CmNlcnRpZmllZApjZXJ0aWZpZXMKcmV2aWV3ZWQKY29uZmlybWVkCmNvbmZpcm1zCmVuZG9yc2VkCmVuZG9yc2VzCmF1dGhlbnRpY2F0ZWQKYXV0aG9yaXplZAphdXRob3Jpc2VkCnZhbGlkYXRlZAp2ZXR0ZWQKZ2VwcnVmdAp1YmVycHJ1ZnQKdmVyaWZpemllcnQKYmVzdGF0aWd0CmdlbmVobWlndAp6ZXJ0aWZpemllcnQKZnJlaWdlZ2ViZW4KYXV0b3Jpc2llcnQKa29udHJvbGxpZXJ0Cm9mZml6aWVsbApvZmZpemllbGxlCm9mZml6aWVsbGVyCm9mZml6aWVsbGVzCm9mZml6aWVsbGVuCnZlcmlmaWUKdmVyaWZpZWUKdmVyaWZpZXMKY29udHJvbGVlCmFwcHJvdXZlCmFwcHJvdXZlZQpjZXJ0aWZpZQpjZXJ0aWZpZWUKY29uZmlybWUKY29uZmlybWVlCnZhbGlkZQp2YWxpZGVlCmF1dG9yaXNlCmF1dG9yaXNlZQpvZmZpY2llbApvZmZpY2llbGxlCm9mZmljaWVscwpvZmZpY2llbGxlcwp2ZXJpZmljYWRvCnZlcmlmaWNhZGEKY29tcHJvYmFkbwpjb21wcm9iYWRhCnJldmlzYWRvCnJldmlzYWRhCmFwcm9iYWRvCmFwcm9iYWRhCmFwcm92YWRvCmFwcm92YWRhCmNlcnRpZmljYWRvCmNlcnRpZmljYWRhCmNvbmZpcm1hZG8KY29uZmlybWFkYQphdXRvcml6YWRvCmF1dG9yaXphZGEKdmFsaWRhZG8KdmFsaWRhZGEKY2hlY2FkbwpjaGVjYWRhCmNvbmZlcmlkbwpjb25mZXJpZGEKb2ZpY2lhbApvZmljaWFsZXMKb2ZpY2lhaXMKdmVyaWZpY2F0bwp2ZXJpZmljYXRhCmNvbnRyb2xsYXRvCmNvbnRyb2xsYXRhCmFwcHJvdmF0bwphcHByb3ZhdGEKY2VydGlmaWNhdG8KY2VydGlmaWNhdGEKY29uZmVybWF0bwpjb25mZXJtYXRhCmF1dG9yaXp6YXRvCmF1dG9yaXp6YXRhCmNvbnZhbGlkYXRvCmNvbnZhbGlkYXRhCnVmZmljaWFsZQp1ZmZpY2lhbGk=',
+    udanaCheckedRuns: '5YWs5byPCuiqjeiovAroqo3lrpoK5om/6KqNCuaknOiovArlr6nmn7sK44OB44Kn44OD44Kv5riICueiuuiqjea4iArnorroqo3jgZfjgb7jgZfjgZ8K56K66KqN44GX44GfCueiuuiqjeOBleOCjOOBvuOBl+OBnwrlrpjmlrkK6aqM6K+BCumpl+itiQrorqTor4EK6KqN6K2JCuWuoeaguArlr6nmoLgK5a6h5p+lCuaguOWungrmoLjlh4YK5om55YeGCuajgOafpei/hwrlt7Lmo4Dmn6UK5bey56Gu6K6kCuqzteyLnQrsnbjspp0K7Iq57J24CuqygOymnQrtmZXsnbjtlagK7ZmV7J247ZaICu2ZleyduOuQqArtmZXsnbjrkJwK7ZmV7J247JmE66OM',
+    udanaTeam: 'c3VwcG9ydAp0ZWFtCnN0YWZmCmFkbWluCmFkbWluaXN0cmF0b3IKbW9kZXJhdG9yCmhlbHBkZXNrCmt1bmRlbmRpZW5zdAprdW5kZW5zZXJ2aWNlCmt1bmRlbmJldHJldXVuZwptaXRhcmJlaXRlcgplcXVpcGUKYXNzaXN0YW5jZQpzb3BvcnRlCmVxdWlwbwphc2lzdGVuY2lhCnN1cG9ydGUKYXRlbmRpbWVudG8KYXNzaXN0ZW5jaWEKc3VwcG9ydG8KYXNzaXN0ZW56YQpzcXVhZHJhCuODgeODvOODoArtjIA=',
+    udanaTeamRuns: '44K144Od44O844OICumBi+WWtgrkuovli5nlsYAK44K544K/44OD44OVCuWuouacjQrlm6LpmJ8K5ZyY6ZqKCuaUr+aMgQrlt6XkvZzkurrlkZgK566h55CG5ZGYCuqzoOqwneyEvO2EsArqs6DqsJ3sp4Dsm5AK7KeA7JuQ7YyACuyatOyYge2MgA==',
+    udanaLinks: 'YnkKdGhlCmhhcwpoYXZlCnZvbgp2b20KaGF0CmR1cmNoCnBhcgphCmwKZApkZQpwb3IKaGEKZGEKZGFsCmRhbGwKZG8KcGVsbwpwZWxh',
+    udanaInYoga: 'dmF5dQp5b2dhCnN0dWRpbwpzdHVkaW9zCnByYW5hCm11ZHJhCmZsb3cKYnJlYXRo'
   };
 
   // PlanPhase in class order (Shared/Models/Teach/ClassPlan.swift), TeachWording.title(for:)
@@ -608,15 +616,20 @@ var UdanaClassPage = (function () {
     return new TextDecoder('utf-8').decode(bytes).split('\n').filter(Boolean);
   }
 
-  var WORDS = {
-    everywhere: wordList(FILTER.everywhere), inTheTeachersWords: wordList(FILTER.inTheTeachersWords),
-    anywhereInAWord: wordList(FILTER.anywhereInAWord), notInATitle: wordList(FILTER.notInATitle)
-  };
+  var WORDS = {};
+  Object.keys(FILTER).forEach(function (name) { WORDS[name] = wordList(FILTER[name]); });
+
+  function isAccent(character) { return character >= '\u0300' && character <= '\u036F'; }
+
+  function plainLetters(text) {
+    return Array.from(text.normalize('NFKC').toLowerCase()).filter(function (character) {
+      return !isInvisible(character.codePointAt(0)) && !isAccent(character);
+    }).join('');
+  }
 
   function folded(text) {
     var words = ' ';
-    for (var character of text.normalize('NFKC').toLowerCase()) {
-      if (isInvisible(character.codePointAt(0))) continue;
+    for (var character of plainLetters(text)) {
       if (/[\p{L}\p{M}\p{N}]/u.test(character)) words += character; else if (words.slice(-1) !== ' ') words += ' ';
     }
     return words.slice(-1) === ' ' ? words : words + ' ';
@@ -624,12 +637,76 @@ var UdanaClassPage = (function () {
 
   function isBlocked(text, fieldName) {
     if (!text) return false;
-    if ((fieldName === 'title' || fieldName === 'teacher') && WORDS.notInATitle.some(function (part) { return text.includes(part); })) return true;
+    var isALine = fieldName === 'title' || fieldName === 'teacher';
+    if (isALine) {
+      var address = plainLetters(' ' + text);
+      if (WORDS.notInATitle.some(function (part) { return address.includes(part); })) return true;
+    }
     var plain = folded(text);
-    var holds = function (word) { return plain.includes(' ' + word + ' '); };
+    var hasWord = function (word) {
+      return plain.includes(' ' + word + ' ') && !(fieldName === 'teacher' && WORDS.alsoAName.includes(word));
+    };
     if (WORDS.anywhereInAWord.some(function (part) { return plain.includes(part); })) return true;
-    if (WORDS.everywhere.some(holds)) return true;
-    return fieldName !== 'songTitle' && fieldName !== 'songArtist' && WORDS.inTheTeachersWords.some(holds);
+    if (WORDS.everywhere.some(hasWord) || claimsToBeUdana(plain, isALine)) return true;
+    if (fieldName === 'songTitle' || fieldName === 'songArtist') return false;
+    return WORDS.threats.some(hasWord) || WORDS.inTheTeachersWords.some(hasWord);
+  }
+
+  // ClassTextFilter.claimsToBeUdana, runDistance and udanaWords.
+  function claimsToBeUdana(plain, isALine) {
+    var words = udanaWords(plain);
+    var runs = WORDS.udanaCheckedRuns.concat(isALine ? WORDS.udanaTeamRuns : []).map(function (run) { return Array.from(run); });
+    return words.some(function (word, index) {
+      if (word !== 'udana') return false;
+      var after = words.slice(index + 1, index + 9);
+      var before = words.slice(Math.max(0, index - 8), index).reverse();
+      var isClaim = [after, before].some(function (side) {
+        for (var between = 0; between < Math.min(3, side.length); between += 1) {
+          if (WORDS.udanaChecked.includes(side[between])) return true;
+          if (isALine && between < 2 && WORDS.udanaTeam.includes(side[between]) && !WORDS.udanaInYoga.includes(after[0])) return true;
+          if (!isALine && !WORDS.udanaLinks.includes(side[between])) return false;
+        }
+        return false;
+      });
+      if (isClaim) return true;
+      var following = Array.from(after.join(''));
+      var leading = Array.from(before.reverse().join(''));
+      return runs.some(function (run) {
+        for (var distance = 0; distance <= 4; distance += 1) {
+          if (following.slice(distance, distance + run.length).join('') === run.join('')) return true;
+          var end = leading.length - distance;
+          if (end >= run.length && leading.slice(end - run.length, end).join('') === run.join('')) return true;
+        }
+        return false;
+      });
+    });
+  }
+
+  function udanaWords(plain) {
+    var bare = Array.from(plain.normalize('NFD')).filter(function (character) { return !isAccent(character); }).join('').normalize('NFC');
+    if (!bare.includes('udana')) return [];
+    var isLatin = function (character) {
+      var point = character.codePointAt(0);
+      return point < 0x250 || (point >= 0x1E00 && point <= 0x1EFF);
+    };
+    var words = [];
+    var word = [];
+    var endWord = function () {
+      if (word.length) words.push(word.join(''));
+      word = [];
+    };
+    for (var character of bare) {
+      if (character === ' ') { endWord(); continue; }
+      if (word.length && isLatin(word[word.length - 1]) !== isLatin(character)) endWord();
+      word.push(character);
+    }
+    endWord();
+    var claims = WORDS.udanaChecked.concat(WORDS.udanaTeam);
+    return words.reduce(function (all, one) {
+      if (one.startsWith('udana') && claims.includes(one.slice(5))) return all.concat(['udana', one.slice(5)]);
+      if (one.endsWith('udana') && claims.includes(one.slice(0, -5))) return all.concat([one.slice(0, -5), 'udana']);
+      return all.concat([one]);
+    }, []);
   }
 
   // ClassTextFilter.blockedFields(in:)
